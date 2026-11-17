@@ -45,8 +45,8 @@ The directories mirror the separation:
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `docs/` — the Handbook and Architecture Decision Records.
 - `openspec/` — spec-driven change records for substantial features.
-- `lsp/` — per-server configs for native LSP (`vim.lsp.config()`).
-- `scripts/smoke.sh` — headless startup test.
+- `lsp/` — per-server configs consumed by Neovim's native LSP system.
+- `scripts/smoke.sh` — headless startup test with dashboard regression checks.
 - Root-level scratch files (`*.tsx`, `*.js`, `*.py`, etc.) are not part of the configuration and are ignored only at the repository root.
 
 ---
@@ -64,7 +64,7 @@ Editor behavior and plugin options.
 | `lazy.lua`           | lazy.nvim bootstrap and global requires |
 | `<plugin>.lua`       | Setup options for a plugin, returned as a table for `opts`/`config()` |
 
-Disabled plugin options are left as commented-out lines with the reason (see the optional fzf sorter in `plugins/telescope.lua` and the disabled `plugins/startup.lua`).
+Disabled plugin options are left as commented-out lines with the reason (see the optional fzf sorter in `lua/plugins/telescope.lua` and the disabled `lua/plugins/startup.lua`).
 
 ---
 
@@ -104,13 +104,18 @@ Plugin-owned keymaps remain with their plugin, returned as the `keys` field (ADR
 
 # LSP/
 
-One file per language server, consumed natively by `vim.lsp.config()`.
+One file per language server, loaded by Neovim's native LSP system when the
+server is enabled.
 
 | File | Server |
 | ---- | ------ |
 | `lsp/lua_ls.lua` | Lua (`lua-language-server`) |
 
-Remaining servers (`vtsls`, `html`, `cssls`) use `nvim-lspconfig`'s built-in defaults and therefore have no per-server file.
+The remaining servers (`vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`,
+`mdx_analyzer`) use `nvim-lspconfig`'s built-in configs and have no per-server
+file. Keys that a built-in config already defines are overridden with
+`vim.lsp.config()` in `lua/config/lsp.lua`, because `lsp/<name>.lua` files merge
+before plugin runtime files and would lose overlapping keys (N-024).
 
 ---
 
@@ -128,7 +133,9 @@ Preserved knowledge.
 - A new plugin? → `lua/plugins/<name>.lua`, with `lua/config/<name>.lua` only if it needs options and `lua/keymaps/<path>` only if it has keymaps.
 - A new editor option? → `lua/config/options.lua`.
 - A new global keymap? → `lua/keymaps/defaults.lua` or the matching workflow group.
-- A new LSP server requiring options? → `lsp/<server>.lua`.
+- A new LSP server requiring options? → `lsp/<server>.lua`. If the built-in
+  config already defines that key, override it with `vim.lsp.config()` in
+  `lua/config/lsp.lua` (N-024).
 - A significant decision? → an ADR.
 - Significant findings from research? → `docs/handbook/research-notes.md`.
 

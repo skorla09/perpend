@@ -24,7 +24,7 @@ Perpend manages LSP servers on `$PATH` and configures them using Neovim's native
 - Servers are enabled with `vim.lsp.enable()` in `lua/config/lsp.lua`.
 - Per-server configuration lives in `lsp/<server>.lua` and is consumed natively via `vim.lsp.config()`.
 - `mason.nvim` and `mason-lspconfig.nvim` are never used.
-- `nvim-lspconfig` is installed (`lazy = false`) only for utility commands such as `:LspInfo`; its setup functions are not used.
+- `nvim-lspconfig` is installed (`lazy = false`) for its built-in `lsp/` server definitions; its setup functions are not used. On Neovim 0.12+ the pinned revision does not define `:LspInfo`/`:LspLog` because the native `:lsp` command exists; use `:checkhealth vim.lsp` and `vim.lsp.log.get_filename()` (N-025).
 
 ## Rationale (Why)
 

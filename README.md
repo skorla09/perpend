@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain. Phase IV also covers framework-aware language servers (Vue, Svelte, Astro, MDX) and missing-server install hints.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the missing-server install hint are implemented (N-024). `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain.
 
 ---
 
@@ -104,12 +104,29 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 
 Perpend does not use Mason. Install these manually:
 
-| Language   | Binary                        |
-| ---------- | ----------------------------- |
-| Lua        | `lua-language-server`         |
-| TypeScript | `vtsls`                       |
-| HTML       | `vscode-html-language-server` |
-| CSS        | `vscode-css-language-server`  |
+| Language   | Binary                        | Package                              |
+| ---------- | ----------------------------- | ------------------------------------ |
+| Lua        | `lua-language-server`         | platform package                     |
+| TypeScript | `vtsls`                       | `@vtsls/language-server`             |
+| HTML       | `vscode-html-language-server` | `vscode-langservers-extracted`       |
+| CSS        | `vscode-css-language-server`  | `vscode-langservers-extracted`       |
+| Vue        | `vue-language-server`         | `@vue/language-server`               |
+| Svelte     | `svelteserver`                | `svelte-language-server`             |
+| Astro      | `astro-ls`                    | `@astrojs/language-server`           |
+| MDX        | `mdx-language-server`         | `@mdx-js/language-server`            |
+
+The four framework servers are optional. When a matching file opens and the
+binary cannot be found (on `$PATH`, or in `node_modules/.bin` for configs that
+support project-local binaries), Perpend shows a one-time hint with the install
+command.
+
+- Vue support needs `vtsls`; Perpend registers `@vue/typescript-plugin` when it
+  can find the package locally or in the global npm root.
+- Astro needs TypeScript `<= 6.x` (workspace or global). TypeScript 7 removed
+  `tsserverlibrary.js`, so `typescript.tsdk` cannot resolve.
+- Treesitter parsers for Svelte and Astro are marked unstable upstream and MDX
+  has no parser, so syntax highlighting for those formats falls back to
+  Neovim's defaults.
 
 ### Formatters and linters (optional)
 

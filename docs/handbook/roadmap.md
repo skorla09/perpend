@@ -149,7 +149,13 @@ Phase III delivered a cohesive editing experience:
 
 Phase III is complete as of 2026-11-15. The remaining interactive checks in the OpenSpec change sets are manual UI confirmations and are tracked there.
 
-**Phase IV — Release & Distribution** is now current. The installation experience is already partially in place via `install.sh` and `update.sh`; release process, versioning, and community onboarding remain. Phase IV also carries the framework-aware language server work (Vue, Svelte, Astro, MDX, and missing-server install hints), which supports the distribution's goal of handling any JS framework.
+**Phase IV — Release & Distribution** is now current. Work completed so far:
+
+- Framework-aware language servers for Vue, Svelte, Astro, and MDX (N-024)
+- One-time missing-server install hint on matching filetypes
+- Installation and update scripts (`install.sh`, `update.sh`)
+
+The release process, versioning, and community onboarding remain.
 
 ---
 

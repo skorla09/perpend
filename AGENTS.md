@@ -58,7 +58,7 @@ Disabled config is left in place as commented-out lines with the reason (see tel
 | nvim-treesitter       | —                                     | `config/treesitter.lua`       | New setup + install API (no `configs.setup()`)                                                           |
 | nvim-treesitter-textobjects | `keymaps/language/textobjects.lua` | —                            | Select/move via treesitter queries, `vim.g.no_plugin_maps = true`                                        |
 | nvim-ts-autotag       | —                                     | `config/autotag.lua`          | New standalone setup API (opts nested)                                                                   |
-| lualine.nvim          | —                                     | `config/lualine.lua`          | Statusline, enhanced with sections and separators                                                        |
+| lualine.nvim          | —                                     | `config/lualine.lua`          | Statusline with explicit sections; separators deliberately empty (no Nerd Font glyphs)                    |
 | kanagawa.nvim         | —                                     | `config/kanagawa.lua`         | Active colorscheme (dragon), `lazy = false`, `priority = 1000`                                           |
 | smear-cursor.nvim     | —                                     | `config/smear-cursor.lua`     | Cursor animation                                                                                         |
 | snacks.nvim           | —                                     | —                             | Dashboard + notifier (inline config in plugin spec), `lazy = false`, `priority = 1000`                    |
@@ -68,7 +68,7 @@ Disabled config is left in place as commented-out lines with the reason (see tel
 | tokyonight.nvim       | —                                     | —                             | Available for switching (`lazy = false`, `priority = 1000`)                                              |
 | mini.pairs            | —                                     | —                             | Auto-pairs, `nvim-mini/mini.pairs`, event-triggered, uses defaults                                       |
 | nvim-lint             | `keymaps/code/nvim-lint.lua`          | `config/nvim-lint.lua`        | Linter, triggers on BufWritePost/InsertLeave, all calls wrapped in pcall                                 |
-| nvim-lspconfig        | —                                     | `config/lsp.lua`              | `lazy = false`, enables servers via `vim.lsp.enable()` loop, per-server configs in `lsp/*.lua`           |
+| nvim-lspconfig        | —                                     | `config/lsp.lua`              | `lazy = false`, native `vim.lsp.enable()` + `vim.lsp.config()` overrides; per-server configs in `lsp/*.lua` |
 | lsp-file-operations   | —                                     | —                             | Depends on neo-tree.nvim                                                                                 |
 | diagnostics (global)  | `keymaps/diagnostics/init.lua`        | `config/diagnostics.lua`      | `[d`/`]d` navigation, `<leader>df` float, `<leader>dl` loclist                                          |
 | defaults (global)     | `keymaps/defaults.lua`                | `config/options.lua`          | Window nav, save/close, search, splits                                                                   |
@@ -76,7 +76,9 @@ Disabled config is left in place as commented-out lines with the reason (see tel
 
 ## LSP Configuration
 
-`nvim-lspconfig` is installed as a plugin (`lazy = false`) for utility commands like `:LspInfo`, but server enabling and configuration uses Neovim's native LSP API.
+`nvim-lspconfig` is installed as a plugin (`lazy = false`) for its built-in `lsp/` server definitions, but server enabling and configuration uses Neovim's native LSP API.
+
+On Neovim 0.12+, the pinned `nvim-lspconfig` skips defining `:LspInfo`/`:LspLog` because Neovim provides the native `:lsp` command. Use `:checkhealth vim.lsp` for the server overview and `vim.lsp.log.get_filename()` for the log (N-025).
 
 One config file per server in `lsp/` — loaded by Neovim's native LSP system on `vim.lsp.enable()`:
 
@@ -84,17 +86,22 @@ One config file per server in `lsp/` — loaded by Neovim's native LSP system on
 | ---------------- | --------------------- | -------------------------------------------------------------- |
 | `lsp/lua_ls.lua` | Lua                   | `lua-language-server`                                          |
 
-The remaining servers (`vtsls`, `html`, `cssls`) use nvim-lspconfig's built-in configs.
+The remaining servers (`vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`, `mdx_analyzer`) use nvim-lspconfig's built-in configs. Framework keys that nvim-lspconfig already defines — the `vue` filetype for `vtsls` and `markdown.mdx` for `mdx_analyzer` — are overridden with `vim.lsp.config()` in `config/lsp.lua`. A local `lsp/<name>.lua` merges *before* plugin runtime files, so it would lose those keys (N-024).
 
 Servers enabled via `config/lsp.lua` loaded by the `nvim-lspconfig` plugin (`lazy = false`):
 
-```lua
--- lua/config/lsp.lua
-local servers = { "lua_ls", "vtsls", "html", "cssls" }
-for _, server in ipairs(servers) do
-    pcall(vim.lsp.enable, server)
-end
-```
+| Server | Binary | Notes |
+| ------ | ------ | ----- |
+| `lua_ls` | `lua-language-server` | Lua |
+| `vtsls` | `vtsls` | TypeScript/TSX and Vue (with `@vue/typescript-plugin`) |
+| `html` | `vscode-html-language-server` | HTML |
+| `cssls` | `vscode-css-language-server` | CSS/SCSS/Less |
+| `vue_ls` | `vue-language-server` | Vue SFC HTML/CSS sections |
+| `svelte` | `svelteserver` | Svelte |
+| `astro` | `astro-ls` | Astro; needs TypeScript `<= 6.x` |
+| `mdx_analyzer` | `mdx-language-server` | MDX (`mdx` and `markdown.mdx`) |
+
+The same table drives a one-time `FileType` hint that names the missing binary and its install command. The hint checks the project's `node_modules/.bin` as well as `$PATH`.
 
 ## Keymaps (Global)
 
@@ -128,7 +135,7 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 
 - **Never add mason.nvim, mason-lspconfig.nvim** — servers on `$PATH` only
 - **LSP**: Use `vim.lsp.enable()` + `vim.lsp.config()`, NOT `require("lspconfig").X.setup()`
-- **nvim-lspconfig**: Installed for utility commands (`:LspInfo`) only — server configs use native `vim.lsp.enable()` + `vim.lsp.config()`, NOT `require("lspconfig").X.setup()`. Per-server configs in `lsp/*.lua` are consumed natively by Neovim 0.12+
+- **nvim-lspconfig**: Installed for its built-in `lsp/` server definitions only — server configs use native `vim.lsp.enable()` + `vim.lsp.config()`, NOT `require("lspconfig").X.setup()`. On Neovim 0.12+, the pinned revision does not define `:LspInfo`/`:LspLog`; use `:checkhealth vim.lsp` (N-025). Per-server configs in `lsp/*.lua` are consumed natively by Neovim 0.12+
 - **Gitsigns**: `lazy = false` (must load at startup), keymaps via `on_attach`
 - **Treesitter**: Uses new `nvim-treesitter/nvim-treesitter` with `setup()` + `install()` API (no `configs.setup()`). Highlighting is a consumer responsibility: `config/autocmds.lua` calls `pcall(vim.treesitter.start, 0)` on `FileType` (ADR-003, N-018)
 - **nvim-ts-autotag**: Uses new standalone setup with nested `opts` key

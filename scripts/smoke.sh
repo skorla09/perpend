@@ -10,10 +10,16 @@ NVIM="${NVIM:-nvim}"
 # `-u` does not add the repository to the runtime path or to `package.path`.
 # Do both explicitly so the test exercises the working tree rather than an
 # installed copy at `stdpath("config")`.
+#
+# The same boot asserts dashboard state: snacks.nvim must load with the
+# dashboard enabled and register both notifier keymaps, so a regression in the
+# dashboard replacement fails here instead of going unnoticed.
 OUTPUT="$(
     PERPEND_ROOT="$REPO_ROOT" "$NVIM" --headless \
         --cmd "lua local root = vim.env.PERPEND_ROOT; vim.opt.rtp:prepend(root); package.path = root .. '/lua/?.lua;' .. root .. '/lua/?/init.lua;' .. package.path" \
-        -u "$REPO_ROOT/init.lua" +qa 2>&1
+        -u "$REPO_ROOT/init.lua" \
+        "+lua local ok, snacks = pcall(require, 'snacks'); assert(ok, 'snacks.nvim failed to load'); assert(snacks.config.dashboard.enabled, 'snacks dashboard is not enabled'); assert(vim.fn.maparg('<leader>nd', 'n') ~= '', 'notifier keymap <leader>nd is missing'); assert(vim.fn.maparg('<leader>nh', 'n') ~= '', 'notifier keymap <leader>nh is missing')" \
+        +qa 2>&1
 )" || {
     echo "Perpend smoke test FAILED" >&2
     echo "$OUTPUT" >&2

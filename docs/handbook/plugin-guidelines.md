@@ -90,8 +90,9 @@ Use event, command, key, and filetype triggers only when they do not break requi
 
 Disabled or experimental configuration is left in place as commented-out lines with an explanatory note, rather than deleted silently:
 
-- `plugins/telescope.lua` — the optional `telescope-fzf-native.nvim` dependency is commented out with the reason, so the native sorter stays disabled (`config/telescope.lua` is wired through `opts`).
-- `plugins/startup.lua` — the whole declaration is commented out, with a note pointing to the snacks.nvim dashboard replacement.
+- `lua/plugins/telescope.lua` — the optional `telescope-fzf-native.nvim` dependency is commented out with the reason, so the native sorter stays disabled (`lua/config/telescope.lua` is wired through `opts`).
+- `lua/plugins/startup.lua` — the whole declaration is commented out, with a note pointing to the snacks.nvim dashboard replacement.
+- `lua/plugins/dashboard.lua` — the migrated startup.nvim declaration stays commented out next to its replacement, so the history of the switch remains visible.
 
 Neo-tree is the counter-example: it runs on upstream defaults by design, so it has no config file and no commented `opts` line. A no-op config was removed rather than left in place, because nothing was disabled or deferred.
 

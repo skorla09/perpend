@@ -3,6 +3,10 @@ local autocmd = vim.api.nvim_create_autocmd
 
 local group = augroup("UserAutocmds", { clear = true })
 
+-- Neovim 0.12 does not detect `.mdx`. Use `markdown.mdx` so the formatter and
+-- the MDX language server agree on the filetype (N-024).
+vim.filetype.add({ extension = { mdx = "markdown.mdx" } })
+
 -- Restore the cursor to the last known position when reopening a file.
 autocmd("BufReadPost", {
 	group = group,
