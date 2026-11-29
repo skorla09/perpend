@@ -366,6 +366,25 @@ Each note identifies the relevant version, source, and date so that another engi
 
 ---
 
+## N-026: Bash language server and shellcheck ownership
+
+- **Technology:** `bashls` (bash-language-server), `shellcheck`, `nvim-lint`, Neovim native LSP config resolution
+- **Version Investigated:** Neovim 0.12.6; `nvim-lspconfig` `05588aab`; bash-language-server upstream `main` (not installed locally)
+- **Perpend Version:** — (Phase IV implementation)
+- **Source:** `nvim-lspconfig/lsp/bashls.lua` at the pinned commit; `bash-lsp/bash-language-server` README and `server/src/config.ts`; headless `vim.filetype.match` and `vim.lsp.config` checks
+- **Finding:**
+  - Neovim resolves `.sh` buffers to filetype `sh`, not `bash`. The pinned `bashls` config lists `filetypes = { "bash", "sh" }`, so one server covers both.
+  - `bashls` uses a table `cmd` (`{ "bash-language-server", "start" }`). The existing missing-server hint therefore checks only `$PATH` for this server and correctly ignores `node_modules/.bin`.
+  - Upstream installs with `npm install -g bash-language-server` and requires Node.js 20 or newer.
+  - When `shellcheck` is on `$PATH`, `bashls` invokes it automatically (`bashIde.shellcheckPath` defaults to `"shellcheck"`). Perpend already runs `shellcheck` through `nvim-lint` for `sh` and `zsh`, so both paths would publish the same diagnostic.
+  - Setting `bashIde.shellcheckPath = ""` disables the server's linting. `vim.lsp.config("bashls", ...)` deep-merges with the plugin definition: verified headlessly that `cmd`, `filetypes`, and `globPattern` survive the partial override.
+  - `bashls` also supports `shfmt` for formatting when it is installed. Perpend leaves shell formatting out of this change; no conform entry was added.
+- **Impact:** Perpend enables `bashls` and adds it to the `servers` table, so shell buffers get completion, hover, navigation, rename, and workspace symbols, and a missing binary produces the one-time install hint. The `bashIde.shellcheckPath = ""` override keeps `nvim-lint` as the single shellcheck owner.
+- **Conclusion:** The shell server follows ADR-004 like every other server: installed on `$PATH`, enabled with `vim.lsp.enable()`, and extended with `vim.lsp.config()` only where the built-in definition needs a Perpend-specific override. Shell formatting remains a separate, optional concern.
+- **Date:** 2026-11-28
+
+---
+
 # MAINTAINING THIS CHAPTER
 
 New findings should be appended with a new `N-NNN` number following the format above. When later research corrects an earlier finding, preserve the original note, clearly mark the newer information, and record the relevant version or date. Do not let obsolete knowledge appear as current guidance (`agent-guide.md` section 3.8).

@@ -47,32 +47,32 @@ Disabled config is left in place as commented-out lines with the reason (see tel
 
 ## Plugins
 
-| Plugin                | Keymaps                               | Config                        | Notes                                                                                                    |
-| --------------------- | ------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| blink.cmp             | —                                     | `config/blink.lua`            | Completion engine, V1 stable (`version = "1.*"`), `keys` not set (blink handles bindings internally)     |
-| conform.nvim          | `keymaps/code/conform.lua`            | `config/conform.lua`          | Formatter, format on save, `<leader>cf` to format                                                        |
-| gitsigns.nvim         | `keymaps/git/gitsigns.lua` (on_attach)| `config/gitsigns.lua`         | `lazy = false`, v2.0 on_attach pattern                                                                   |
-| telescope.nvim        | `keymaps/find/telescope.lua`          | `config/telescope.lua`        | `opts` applies `<C-j>`/`<C-k>`; `cmd = "Telescope"` serves dashboard actions; fzf sorter disabled        |
-| neo-tree.nvim         | `keymaps/explorer/neo-tree.lua`       | —                             | `<leader>e` toggle, `<leader>E` focus; runs on upstream defaults (no config file)                        |
-| which-key.nvim        | `keymaps/which-key.lua`               | `config/which-key.lua`        | v3 spec format; `<leader>?` shows buffer-local keymaps                                                  |
-| nvim-treesitter       | —                                     | `config/treesitter.lua`       | New setup + install API (no `configs.setup()`)                                                           |
-| nvim-treesitter-textobjects | `keymaps/language/textobjects.lua` | —                            | Select/move via treesitter queries, `vim.g.no_plugin_maps = true`                                        |
-| nvim-ts-autotag       | —                                     | `config/autotag.lua`          | New standalone setup API (opts nested)                                                                   |
-| lualine.nvim          | —                                     | `config/lualine.lua`          | Statusline with explicit sections; separators deliberately empty (no Nerd Font glyphs)                    |
-| kanagawa.nvim         | —                                     | `config/kanagawa.lua`         | Active colorscheme (dragon), `lazy = false`, `priority = 1000`                                           |
-| smear-cursor.nvim     | —                                     | `config/smear-cursor.lua`     | Cursor animation                                                                                         |
-| snacks.nvim           | —                                     | —                             | Dashboard + notifier (inline config in plugin spec), `lazy = false`, `priority = 1000`                    |
-| vim-fugitive          | `keymaps/git/fugitive.lua`            | —                             | Git, cmd-triggered (`Git`, `G`, `Gwrite`, ...) + `<leader>gS`                                            |
-| nvim-highlight-colors | —                                     | `config/highlight-colors.lua` | Color value highlighting                                                                                 |
-| catppuccin.nvim       | —                                     | —                             | Available for switching (`lazy = false`, `priority = 1000`)                                              |
-| tokyonight.nvim       | —                                     | —                             | Available for switching (`lazy = false`, `priority = 1000`)                                              |
-| mini.pairs            | —                                     | —                             | Auto-pairs, `nvim-mini/mini.pairs`, event-triggered, uses defaults                                       |
-| nvim-lint             | `keymaps/code/nvim-lint.lua`          | `config/nvim-lint.lua`        | Linter, triggers on BufWritePost/InsertLeave, all calls wrapped in pcall                                 |
-| nvim-lspconfig        | —                                     | `config/lsp.lua`              | `lazy = false`, native `vim.lsp.enable()` + `vim.lsp.config()` overrides; per-server configs in `lsp/*.lua` |
-| lsp-file-operations   | —                                     | —                             | Depends on neo-tree.nvim                                                                                 |
-| diagnostics (global)  | `keymaps/diagnostics/init.lua`        | `config/diagnostics.lua`      | `[d`/`]d` navigation, `<leader>df` float, `<leader>dl` loclist                                          |
-| defaults (global)     | `keymaps/defaults.lua`                | `config/options.lua`          | Window nav, save/close, search, splits                                                                   |
-| LSP (global)          | `keymaps/language/lsp.lua`            | —                             | gd, gD, `<leader>lr` rename, `<leader>la` code action; Neovim 0.12 `gr*` and `K` defaults preserved        |
+| Plugin                      | Keymaps                                | Config                        | Notes                                                                                                       |
+| --------------------------- | -------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| blink.cmp                   | —                                      | `config/blink.lua`            | Completion engine, V1 stable (`version = "1.*"`), `keys` not set (blink handles bindings internally)        |
+| conform.nvim                | `keymaps/code/conform.lua`             | `config/conform.lua`          | Formatter, format on save, `<leader>cf` to format                                                           |
+| gitsigns.nvim               | `keymaps/git/gitsigns.lua` (on_attach) | `config/gitsigns.lua`         | `lazy = false`, v2.0 on_attach pattern                                                                      |
+| telescope.nvim              | `keymaps/find/telescope.lua`           | `config/telescope.lua`        | `opts` applies `<C-j>`/`<C-k>`; `cmd = "Telescope"` serves dashboard actions; fzf sorter disabled           |
+| neo-tree.nvim               | `keymaps/explorer/neo-tree.lua`        | —                             | `<leader>e` toggle, `<leader>E` focus; runs on upstream defaults (no config file)                           |
+| which-key.nvim              | `keymaps/which-key.lua`                | `config/which-key.lua`        | v3 spec format; `<leader>?` shows buffer-local keymaps                                                      |
+| nvim-treesitter             | —                                      | `config/treesitter.lua`       | New setup + install API (no `configs.setup()`)                                                              |
+| nvim-treesitter-textobjects | `keymaps/language/textobjects.lua`     | —                             | Select/move via treesitter queries, `vim.g.no_plugin_maps = true`                                           |
+| nvim-ts-autotag             | —                                      | `config/autotag.lua`          | New standalone setup API (opts nested)                                                                      |
+| lualine.nvim                | —                                      | `config/lualine.lua`          | Statusline with explicit sections; separators deliberately empty (no Nerd Font glyphs)                      |
+| kanagawa.nvim               | —                                      | `config/kanagawa.lua`         | Active colorscheme (dragon), `lazy = false`, `priority = 1000`                                              |
+| smear-cursor.nvim           | —                                      | `config/smear-cursor.lua`     | Cursor animation                                                                                            |
+| snacks.nvim                 | —                                      | —                             | Dashboard + notifier (inline config in plugin spec), `lazy = false`, `priority = 1000`                      |
+| vim-fugitive                | `keymaps/git/fugitive.lua`             | —                             | Git, cmd-triggered (`Git`, `G`, `Gwrite`, ...) + `<leader>gS`                                               |
+| nvim-highlight-colors       | —                                      | `config/highlight-colors.lua` | Color value highlighting                                                                                    |
+| catppuccin.nvim             | —                                      | —                             | Available for switching (`lazy = false`, `priority = 1000`)                                                 |
+| tokyonight.nvim             | —                                      | —                             | Available for switching (`lazy = false`, `priority = 1000`)                                                 |
+| mini.pairs                  | —                                      | —                             | Auto-pairs, `nvim-mini/mini.pairs`, event-triggered, uses defaults                                          |
+| nvim-lint                   | `keymaps/code/nvim-lint.lua`           | `config/nvim-lint.lua`        | Linter, triggers on BufWritePost/InsertLeave, all calls wrapped in pcall                                    |
+| nvim-lspconfig              | —                                      | `config/lsp.lua`              | `lazy = false`, native `vim.lsp.enable()` + `vim.lsp.config()` overrides; per-server configs in `lsp/*.lua` |
+| lsp-file-operations         | —                                      | —                             | Depends on neo-tree.nvim                                                                                    |
+| diagnostics (global)        | `keymaps/diagnostics/init.lua`         | `config/diagnostics.lua`      | `[d`/`]d` navigation, `<leader>df` float, `<leader>dl` loclist                                              |
+| defaults (global)           | `keymaps/defaults.lua`                 | `config/options.lua`          | Window nav, save/close, search, splits                                                                      |
+| LSP (global)                | `keymaps/language/lsp.lua`             | —                             | gd, gD, `<leader>lr` rename, `<leader>la` code action; Neovim 0.12 `gr*` and `K` defaults preserved         |
 
 ## LSP Configuration
 
@@ -82,24 +82,25 @@ On Neovim 0.12+, the pinned `nvim-lspconfig` skips defining `:LspInfo`/`:LspLog`
 
 One config file per server in `lsp/` — loaded by Neovim's native LSP system on `vim.lsp.enable()`:
 
-| File             | Server                | Source                                                         |
-| ---------------- | --------------------- | -------------------------------------------------------------- |
-| `lsp/lua_ls.lua` | Lua                   | `lua-language-server`                                          |
+| File             | Server | Source                |
+| ---------------- | ------ | --------------------- |
+| `lsp/lua_ls.lua` | Lua    | `lua-language-server` |
 
-The remaining servers (`vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`, `mdx_analyzer`) use nvim-lspconfig's built-in configs. Framework keys that nvim-lspconfig already defines — the `vue` filetype for `vtsls` and `markdown.mdx` for `mdx_analyzer` — are overridden with `vim.lsp.config()` in `config/lsp.lua`. A local `lsp/<name>.lua` merges *before* plugin runtime files, so it would lose those keys (N-024).
+The remaining servers (`bashls`, `vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`, `mdx_analyzer`) use nvim-lspconfig's built-in configs. Framework keys that nvim-lspconfig already defines — the `vue` filetype for `vtsls` and `markdown.mdx` for `mdx_analyzer` — are overridden with `vim.lsp.config()` in `config/lsp.lua`. A local `lsp/<name>.lua` merges _before_ plugin runtime files, so it would lose those keys (N-024).
 
 Servers enabled via `config/lsp.lua` loaded by the `nvim-lspconfig` plugin (`lazy = false`):
 
-| Server | Binary | Notes |
-| ------ | ------ | ----- |
-| `lua_ls` | `lua-language-server` | Lua |
-| `vtsls` | `vtsls` | TypeScript/TSX and Vue (with `@vue/typescript-plugin`) |
-| `html` | `vscode-html-language-server` | HTML |
-| `cssls` | `vscode-css-language-server` | CSS/SCSS/Less |
-| `vue_ls` | `vue-language-server` | Vue SFC HTML/CSS sections |
-| `svelte` | `svelteserver` | Svelte |
-| `astro` | `astro-ls` | Astro; needs TypeScript `<= 6.x` |
-| `mdx_analyzer` | `mdx-language-server` | MDX (`mdx` and `markdown.mdx`) |
+| Server         | Binary                        | Notes                                                  |
+| -------------- | ----------------------------- | ------------------------------------------------------ |
+| `lua_ls`       | `lua-language-server`         | Lua                                                    |
+| `bashls`       | `bash-language-server`        | Bash/Shell (`sh` and `bash`)                           |
+| `vtsls`        | `vtsls`                       | TypeScript/TSX and Vue (with `@vue/typescript-plugin`) |
+| `html`         | `vscode-html-language-server` | HTML                                                   |
+| `cssls`        | `vscode-css-language-server`  | CSS/SCSS/Less                                          |
+| `vue_ls`       | `vue-language-server`         | Vue SFC HTML/CSS sections                              |
+| `svelte`       | `svelteserver`                | Svelte                                                 |
+| `astro`        | `astro-ls`                    | Astro; needs TypeScript `<= 6.x`                       |
+| `mdx_analyzer` | `mdx-language-server`         | MDX (`mdx` and `markdown.mdx`)                         |
 
 The same table drives a one-time `FileType` hint that names the missing binary and its install command. The hint checks the project's `node_modules/.bin` as well as `$PATH`.
 

@@ -107,6 +107,7 @@ Perpend does not use Mason. Install these manually:
 | Language   | Binary                        | Package                              |
 | ---------- | ----------------------------- | ------------------------------------ |
 | Lua        | `lua-language-server`         | platform package                     |
+| Bash       | `bash-language-server`        | `bash-language-server`               |
 | TypeScript | `vtsls`                       | `@vtsls/language-server`             |
 | HTML       | `vscode-html-language-server` | `vscode-langservers-extracted`       |
 | CSS        | `vscode-css-language-server`  | `vscode-langservers-extracted`       |
@@ -115,7 +116,7 @@ Perpend does not use Mason. Install these manually:
 | Astro      | `astro-ls`                    | `@astrojs/language-server`           |
 | MDX        | `mdx-language-server`         | `@mdx-js/language-server`            |
 
-The four framework servers are optional. When a matching file opens and the
+The Bash and framework servers are optional. When a matching file opens and the
 binary cannot be found (on `$PATH`, or in `node_modules/.bin` for configs that
 support project-local binaries), Perpend shows a one-time hint with the install
 command.
@@ -131,6 +132,8 @@ command.
 ### Formatters and linters (optional)
 
 `stylua`, `prettierd`/`prettier`, `eslint_d`, `markdownlint-cli2`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
+
+`shellcheck` is the single shell linter: `nvim-lint` runs it for `sh` and `zsh`, and `bashls`'s built-in shellcheck integration is disabled so the same diagnostic is not published twice.
 
 ### Supported platforms
 

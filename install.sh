@@ -138,6 +138,7 @@ check_optional_dependencies() {
 
     for command_name in \
         lua-language-server \
+        bash-language-server \
         vtsls \
         vscode-html-language-server \
         vscode-css-language-server; do

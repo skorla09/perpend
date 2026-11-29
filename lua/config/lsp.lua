@@ -7,6 +7,11 @@
 -- binary is missing.
 local servers = {
 	{ name = "lua_ls", binary = "lua-language-server", hint = "See the README for installation options." },
+	{
+		name = "bashls",
+		binary = "bash-language-server",
+		hint = "Install with: npm install -g bash-language-server",
+	},
 	{ name = "vtsls", binary = "vtsls", hint = "Install with: npm install -g @vtsls/language-server" },
 	{
 		name = "html",
@@ -97,6 +102,16 @@ vim.lsp.config("vtsls", {
 -- conform formatter map). The built-in config only lists `mdx`.
 vim.lsp.config("mdx_analyzer", {
 	filetypes = { "mdx", "markdown.mdx" },
+})
+
+-- nvim-lint owns shellcheck for `sh` and `zsh`. Disable bashls's built-in
+-- shellcheck integration so the same diagnostic is not published twice.
+vim.lsp.config("bashls", {
+	settings = {
+		bashIde = {
+			shellcheckPath = "",
+		},
+	},
 })
 
 for _, server in ipairs(servers) do
