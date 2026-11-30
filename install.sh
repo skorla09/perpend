@@ -111,6 +111,16 @@ check_platform() {
     esac
 }
 
+is_wsl() {
+    if [[ -n "${WSL_DISTRO_NAME:-}" ]]; then
+        return 0
+    fi
+    if [[ -r /proc/version ]] && grep -qi microsoft /proc/version; then
+        return 0
+    fi
+    return 1
+}
+
 check_optional_dependencies() {
     local command_name
 
@@ -151,6 +161,11 @@ check_optional_dependencies() {
 
     if [[ "$(uname -s)" == "Darwin" ]]; then
         check_optional_command pbcopy
+    elif is_wsl; then
+        if ! command -v clip.exe >/dev/null 2>&1 \
+            && ! command -v powershell.exe >/dev/null 2>&1; then
+            warn "no WSL clipboard command found (clip.exe or powershell.exe)"
+        fi
     elif ! command -v wl-copy >/dev/null 2>&1 \
         && ! command -v xclip >/dev/null 2>&1 \
         && ! command -v xsel >/dev/null 2>&1; then
