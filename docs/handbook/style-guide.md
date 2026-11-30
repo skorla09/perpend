@@ -14,8 +14,9 @@ A style guide exists so that the project remains predictable. Consistency reduce
 
 ## 1. Indentation
 
-- Use tabs for indentation.
-- Tab width is two spaces (`shiftwidth = 2`, matching `config/options.lua`).
+- Use two spaces for indentation; never tabs. Tab rendering differs between terminals and operating systems, so spaces keep the source identical on Linux, macOS, and WSL.
+- `stylua.toml` is the source of truth (`indent_type = "Spaces"`, `indent_width = 2`), matching `shiftwidth = 2` in `config/options.lua`.
+- `conform.nvim` runs StyLua on save. Run `stylua .` to format the tree and `stylua --check .` to verify it.
 
 ## 2. Naming
 
@@ -55,10 +56,10 @@ This keeps the body of the file readable and consistent.
 
 ```lua
 map("n", "<leader>cl", function()
-	pcall(function()
-		require("lint").try_lint()
-	end)
-	vim.notify("Lint check complete", vim.log.levels.INFO)
+  pcall(function()
+    require("lint").try_lint()
+  end)
+  vim.notify("Lint check complete", vim.log.levels.INFO)
 end, { desc = "Lint buffer" })
 ```
 

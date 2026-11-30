@@ -51,6 +51,6 @@ opt.splitbelow = true
 -- shell cannot be executed.
 local shell = vim.fn.split(vim.o.shell)[1] or ""
 if shell == "" or vim.fn.executable(shell) ~= 1 then
-	local fallback = vim.fn.exepath("bash")
-	vim.o.shell = fallback ~= "" and fallback or "sh"
+  local fallback = vim.fn.exepath("bash")
+  vim.o.shell = fallback ~= "" and fallback or "sh"
 end

@@ -1,29 +1,29 @@
 return {
 
-	-- Neovim
-	"lua",
-	"vim",
-	"vimdoc",
+  -- Neovim
+  "lua",
+  "vim",
+  "vimdoc",
 
-	-- Web
-	"javascript",
-	"typescript",
-	"tsx",
-	"html",
-	"css",
-	"json",
-	"yaml",
-	"vue",
+  -- Web
+  "javascript",
+  "typescript",
+  "tsx",
+  "html",
+  "css",
+  "json",
+  "yaml",
+  "vue",
 
-	-- Documentation
-	"markdown",
-	"markdown_inline",
+  -- Documentation
+  "markdown",
+  "markdown_inline",
 
-	-- Shell
-	"bash",
+  -- Shell
+  "bash",
 
-	-- Git
-	"git_config",
-	"gitcommit",
-	"gitignore",
+  -- Git
+  "git_config",
+  "gitcommit",
+  "gitignore",
 }

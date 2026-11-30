@@ -1,0 +1,4 @@
+# Lua formatting. `conform.nvim` runs StyLua on save, so these settings are
+# the single source of truth for indentation in this repository.
+indent_type = "Spaces"
+indent_width = 2

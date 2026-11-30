@@ -317,6 +317,7 @@ Leader key is `<Space>`. Neovim 0.12's default LSP mappings are preserved.
 perpend/
 ├── init.lua                 # Entry point
 ├── lazy-lock.json           # Pinned plugin versions (committed)
+├── stylua.toml              # Lua formatting (two-space indentation)
 ├── install.sh               # Installation script
 ├── update.sh                # Update script for existing installations
 ├── AGENTS.md                # Agent operating rules

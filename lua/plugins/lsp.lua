@@ -1,10 +1,10 @@
 return {
-	{
-		"neovim/nvim-lspconfig",
-		lazy = false,
+  {
+    "neovim/nvim-lspconfig",
+    lazy = false,
 
-		config = function()
-			require("config.lsp")
-		end,
-	},
+    config = function()
+      require("config.lsp")
+    end,
+  },
 }

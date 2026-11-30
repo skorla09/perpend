@@ -1,7 +1,7 @@
 return {
-	{
-		"<leader>gS",
-		"<cmd>Git<cr>",
-		desc = "Git status",
-	},
+  {
+    "<leader>gS",
+    "<cmd>Git<cr>",
+    desc = "Git status",
+  },
 }

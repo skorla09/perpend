@@ -57,8 +57,20 @@ return {
       },
     },
     keys = {
-      { "<leader>nd", function() Snacks.notifier.hide() end, desc = "Dismiss Notification" },
-      { "<leader>nh", function() Snacks.notifier.history() end, desc = "Notification History" },
+      {
+        "<leader>nd",
+        function()
+          Snacks.notifier.hide()
+        end,
+        desc = "Dismiss Notification",
+      },
+      {
+        "<leader>nh",
+        function()
+          Snacks.notifier.history()
+        end,
+        desc = "Notification History",
+      },
     },
   },
 

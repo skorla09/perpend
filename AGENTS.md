@@ -160,6 +160,7 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 ~/.config/nvim/
 ├── init.lua
 ├── lazy-lock.json
+├── stylua.toml
 ├── README.md
 ├── LICENSE
 ├── install.sh
