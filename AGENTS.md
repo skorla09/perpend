@@ -18,7 +18,7 @@ The authoritative operational rules are in **`docs/handbook/agent-guide.md`** â€
 ## Overview
 
 - **Project:** Perpend (previously named "NVCode")
-- **Neovim:** 0.12.2
+- **Neovim:** 0.12+ (tested on 0.12.6)
 - **Plugin Manager:** lazy.nvim (bootstrapped in `lua/config/lazy.lua`)
 - **Config Location:** `~/.config/nvim/`
 - **No Mason** â€” LSP servers installed manually on `$PATH`, configured via native `vim.lsp.enable()`

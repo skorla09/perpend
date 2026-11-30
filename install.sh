@@ -145,7 +145,7 @@ check_optional_dependencies() {
         check_optional_command "$command_name"
     done
 
-    for command_name in stylua prettierd prettier eslint_d markdownlint-cli2 shellcheck; do
+    for command_name in stylua prettierd prettier eslint_d shellcheck; do
         check_optional_command "$command_name"
     done
 

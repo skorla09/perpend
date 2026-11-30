@@ -55,7 +55,9 @@ This keeps the body of the file readable and consistent.
 
 ```lua
 map("n", "<leader>cl", function()
-	pcall(require("lint").try_lint)
+	pcall(function()
+		require("lint").try_lint()
+	end)
 	vim.notify("Lint check complete", vim.log.levels.INFO)
 end, { desc = "Lint buffer" })
 ```

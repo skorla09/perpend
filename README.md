@@ -131,7 +131,9 @@ command in a notification and briefly in the statusline.
 
 ### Formatters and linters (optional)
 
-`stylua`, `prettierd`/`prettier`, `eslint_d`, `markdownlint-cli2`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
+`stylua`, `prettierd`/`prettier`, `eslint_d`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
+
+Markdown linting is disabled by default: `markdownlint-cli2` is commented out in `lua/config/nvim-lint.lua`.
 
 `shellcheck` is the single shell linter: `nvim-lint` runs it for `sh` and `zsh`, and `bashls`'s built-in shellcheck integration is disabled so the same diagnostic is not published twice.
 

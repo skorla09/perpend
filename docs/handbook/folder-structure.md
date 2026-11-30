@@ -111,9 +111,9 @@ server is enabled.
 | ---- | ------ |
 | `lsp/lua_ls.lua` | Lua (`lua-language-server`) |
 
-The remaining servers (`vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`,
-`mdx_analyzer`) use `nvim-lspconfig`'s built-in configs and have no per-server
-file. Keys that a built-in config already defines are overridden with
+The remaining servers (`bashls`, `vtsls`, `html`, `cssls`, `vue_ls`, `svelte`,
+`astro`, `mdx_analyzer`) use `nvim-lspconfig`'s built-in configs and have no
+per-server file. Keys that a built-in config already defines are overridden with
 `vim.lsp.config()` in `lua/config/lsp.lua`, because `lsp/<name>.lua` files merge
 before plugin runtime files and would lose overlapping keys (N-024).
 
