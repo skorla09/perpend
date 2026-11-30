@@ -146,6 +146,7 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 - **vim-oscyank**: REMOVED (Neovim 0.10+ has native OSC52)
 - **blink.cmp**: `keys` field NOT set — blink handles keybindings internally via `keymap.preset`; setting `keys` breaks lazy loading
 - **nvim-lint**: Uses `pcall(lint.try_lint)` in autocmds to prevent missing linters from crashing other plugins — triggers on BufWritePost/InsertLeave
+- **Shell**: `&shell` keeps Neovim's default (`$SHELL`, or `sh` when unset) so `:!` and `:terminal` use the user's shell; `lua/config/options.lua` falls back to `exepath("bash")` (then `sh`) only when the configured shell is not executable. Never hardcode an absolute shell path
 - **Keymaps**: every mapping includes a descriptive `desc` for discoverability and Which-key integration (ADR-001)
 - **Dead config**: disabled/experimental config stays as commented-out lines with an explanatory note (telescope fzf sorter, startup declaration)
 - **Decisions**: significant architectural decisions go in `docs/adr/`; engineering rationale in the Handbook; research findings in `handbook/research-notes.md`
