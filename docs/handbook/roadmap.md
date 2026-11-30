@@ -152,6 +152,7 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 **Phase IV — Release & Distribution** is now current. Work completed so far:
 
 - Framework-aware language servers for Vue, Svelte, Astro, and MDX (N-024)
+- Bash language server and shellcheck ownership (N-026)
 - One-time missing-server install hint on matching filetypes
 - Installation and update scripts (`install.sh`, `update.sh`)
 

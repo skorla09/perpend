@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the missing-server install hint are implemented (N-024). `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain.
 
 ---
 
@@ -98,7 +98,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — Telescope live grep
 - [fd](https://github.com/sharkdp/fd) — Telescope file finder
 - [Node.js](https://nodejs.org/) — required by some LSP servers and formatters
-- A clipboard provider — `wl-copy`/`xclip`/`xsel` on Linux, `pbcopy` on macOS
+- A clipboard provider — `wl-copy`/`xclip`/`xsel` on Linux, `pbcopy` on macOS, or `clip.exe`/`powershell.exe` on WSL (set `g:clipboard`; see `:h clipboard-wsl`)
 
 ### LSP servers (on `$PATH`)
 
@@ -347,6 +347,13 @@ Start with the [Handbook](docs/handbook/README.md) — it tells the full story.
 | [Principles](docs/handbook/principles.md) | The values that guide every decision |
 | [Architecture](docs/handbook/architecture.md) | How the project is organized |
 | [Roadmap](docs/handbook/roadmap.md) | Current milestones and future direction |
+| [Style Guide](docs/handbook/style-guide.md) | Coding and writing conventions |
+| [Folder Structure](docs/handbook/folder-structure.md) | Repository layout and responsibilities |
+| [Plugin Guidelines](docs/handbook/plugin-guidelines.md) | Standards for evaluating and integrating plugins |
+| [Milestones](docs/handbook/milestones.md) | Lessons learned throughout the project |
+| [Architecture Decision Records](docs/adr/) | Significant engineering decisions |
+| [Research Notes](docs/handbook/research-notes.md) | Investigations behind adopted technologies |
+| [Integration Patterns](docs/handbook/integration-patterns.md) | Guidance for optional workflow features |
 | [Agent Guide](docs/handbook/agent-guide.md) | How to work within the repository |
 
 ---

@@ -21,7 +21,7 @@ Plugin Integration
      ↓
 Keymaps
      ↓
-Implementation
+Documentation
 ```
 
 The directories mirror the separation:
@@ -46,7 +46,7 @@ The directories mirror the separation:
 - `docs/` — the Handbook and Architecture Decision Records.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
-- `scripts/smoke.sh` — headless startup test with dashboard regression checks.
+- `scripts/smoke.sh` — headless startup test with dashboard, notifier, and configured-shell assertions.
 - Root-level scratch files (`*.tsx`, `*.js`, `*.py`, etc.) are not part of the configuration and are ignored only at the repository root.
 
 ---

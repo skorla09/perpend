@@ -21,7 +21,7 @@ Each note identifies the relevant version, source, and date so that another engi
 - **Perpend Version:** Neovim 0.12.2
 - **Source:** Neovim documentation and running implementation
 - **Finding:** `vim.lsp.enable()` enables a server from the default config, and `vim.lsp.config()` provides per-server configuration consumed natively. This removes the need for `nvim-lspconfig`'s `require("lspconfig").X.setup()` pattern for enabling and configuration.
-- **Impact:** Perpend enables servers via `config/lsp.lua` iterating `pcall(vim.lsp.enable, server)` and stores per-server options in `lsp/:lua_ls.lua`. `nvim-lspconfig` is installed (`lazy = false`) only for utility commands like `:LspInfo`.
+- **Impact:** Perpend enables servers via `config/lsp.lua` iterating `pcall(vim.lsp.enable, server)` and stores per-server options in `lsp/lua_ls.lua`. `nvim-lspconfig` is installed (`lazy = false`) only for utility commands like `:LspInfo`.
   - **Update (2026-11-17):** On Neovim 0.12.6 the pinned `nvim-lspconfig` no longer defines `:LspInfo` or `:LspLog`; the native `:lsp` command makes the plugin return early. Use `:checkhealth vim.lsp` and `vim.lsp.log.get_filename()` instead. The plugin is still installed for its built-in `lsp/` server definitions. See N-025.
 - **Conclusion:** Sticking with the native API is recommended. Decision recorded in `ADR-004`.
 - **Date:** 2026-08-19
