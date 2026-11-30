@@ -123,6 +123,33 @@ end
 -- matching buffer is opened, after checking the project-local
 -- `node_modules/.bin` fallback that several nvim-lspconfig servers use.
 local notified_servers = {}
+local hint_timers = {}
+
+-- A one-time toast is easy to miss, so mirror the hint in the statusline for
+-- the same duration and then clear it. The timer is per buffer so a buffer
+-- that matches several missing servers still gets one cleanup.
+local function show_statusline_hint(bufnr, server)
+	local hints = vim.b[bufnr].perpend_lsp_hint
+	if type(hints) ~= "table" then
+		hints = {}
+	end
+	hints[server.name] = server.binary
+	vim.b[bufnr].perpend_lsp_hint = hints
+	pcall(vim.cmd.redrawstatus)
+
+	if hint_timers[bufnr] then
+		return
+	end
+
+	hint_timers[bufnr] = true
+	vim.defer_fn(function()
+		hint_timers[bufnr] = nil
+		if vim.api.nvim_buf_is_valid(bufnr) then
+			vim.b[bufnr].perpend_lsp_hint = nil
+			pcall(vim.cmd.redrawstatus)
+		end
+	end, 10000)
+end
 
 local function binary_available(binary, bufnr, allow_local)
 	if vim.fn.executable(binary) == 1 then
@@ -167,13 +194,15 @@ local function notify_if_missing(server, filetype, bufnr)
 	end
 
 	notified_servers[server.name] = true
+	show_statusline_hint(bufnr, server)
 	vim.notify(
 		("Perpend: %s is not installed, so the %s server will not start. %s"):format(
 			server.binary,
 			server.name,
 			server.hint
 		),
-		vim.log.levels.WARN
+		vim.log.levels.WARN,
+		{ title = "Perpend LSP", timeout = 10000 }
 	)
 end
 

@@ -102,7 +102,7 @@ Servers enabled via `config/lsp.lua` loaded by the `nvim-lspconfig` plugin (`laz
 | `astro`        | `astro-ls`                    | Astro; needs TypeScript `<= 6.x`                       |
 | `mdx_analyzer` | `mdx-language-server`         | MDX (`mdx` and `markdown.mdx`)                         |
 
-The same table drives a one-time `FileType` hint that names the missing binary and its install command. The hint checks the project's `node_modules/.bin` as well as `$PATH`.
+The same table drives a one-time `FileType` hint that names the missing binary and its install command. The hint checks the project's `node_modules/.bin` as well as `$PATH`, and appears in a notification and briefly in the statusline.
 
 ## Keymaps (Global)
 

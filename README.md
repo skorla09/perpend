@@ -119,7 +119,7 @@ Perpend does not use Mason. Install these manually:
 The Bash and framework servers are optional. When a matching file opens and the
 binary cannot be found (on `$PATH`, or in `node_modules/.bin` for configs that
 support project-local binaries), Perpend shows a one-time hint with the install
-command.
+command in a notification and briefly in the statusline.
 
 - Vue support needs `vtsls`; Perpend registers `@vue/typescript-plugin` when it
   can find the package locally or in the global npm root.
