@@ -126,8 +126,8 @@ local notified_servers = {}
 local hint_timers = {}
 
 -- A one-time toast is easy to miss, so mirror the hint in the statusline for
--- the same duration and then clear it. The timer is per buffer so a buffer
--- that matches several missing servers still gets one cleanup.
+-- the same duration and then clear it. Each server gets its own timer so a
+-- later hint is not cleared by an earlier one.
 local function show_statusline_hint(bufnr, server)
 	local hints = vim.b[bufnr].perpend_lsp_hint
 	if type(hints) ~= "table" then
@@ -137,17 +137,30 @@ local function show_statusline_hint(bufnr, server)
 	vim.b[bufnr].perpend_lsp_hint = hints
 	pcall(vim.cmd.redrawstatus)
 
-	if hint_timers[bufnr] then
+	local timer_key = ("%d:%s"):format(bufnr, server.name)
+	if hint_timers[timer_key] then
 		return
 	end
 
-	hint_timers[bufnr] = true
+	hint_timers[timer_key] = true
 	vim.defer_fn(function()
-		hint_timers[bufnr] = nil
-		if vim.api.nvim_buf_is_valid(bufnr) then
-			vim.b[bufnr].perpend_lsp_hint = nil
-			pcall(vim.cmd.redrawstatus)
+		hint_timers[timer_key] = nil
+		if not vim.api.nvim_buf_is_valid(bufnr) then
+			return
 		end
+
+		local current = vim.b[bufnr].perpend_lsp_hint
+		if type(current) ~= "table" then
+			return
+		end
+
+		current[server.name] = nil
+		if next(current) == nil then
+			vim.b[bufnr].perpend_lsp_hint = nil
+		else
+			vim.b[bufnr].perpend_lsp_hint = current
+		end
+		pcall(vim.cmd.redrawstatus)
 	end, 10000)
 end
 

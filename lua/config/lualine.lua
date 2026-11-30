@@ -36,7 +36,7 @@ return {
         lualine_b = { "branch", "diff", "diagnostics" },
         lualine_c = { "filename" },
         lualine_x = {
-            { lsp_hint, color = "WarningMsg", cond = function() return lsp_hint() ~= "" end },
+            { lsp_hint, color = "WarningMsg" },
             "encoding",
             "fileformat",
             "filetype",
