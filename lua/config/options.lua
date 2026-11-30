@@ -44,3 +44,13 @@ opt.undofile = true
 -- Splits
 opt.splitright = true
 opt.splitbelow = true
+
+-- Shell
+-- Keep Neovim's default of `$SHELL` (or `sh` when unset) so `:!` and
+-- `:terminal` use the user's shell. Only fall back when the configured
+-- shell cannot be executed.
+local shell = vim.fn.split(vim.o.shell)[1] or ""
+if shell == "" or vim.fn.executable(shell) ~= 1 then
+	local fallback = vim.fn.exepath("bash")
+	vim.o.shell = fallback ~= "" and fallback or "sh"
+end

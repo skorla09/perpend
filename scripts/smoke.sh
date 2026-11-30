@@ -14,11 +14,15 @@ NVIM="${NVIM:-nvim}"
 # The same boot asserts dashboard state: snacks.nvim must load with the
 # dashboard enabled and register both notifier keymaps, so a regression in the
 # dashboard replacement fails here instead of going unnoticed.
+#
+# It also asserts the configured shell is executable. A hardcoded or stale
+# `&shell` would make :! and :terminal fail only when the user tries them.
 OUTPUT="$(
     PERPEND_ROOT="$REPO_ROOT" "$NVIM" --headless \
         --cmd "lua local root = vim.env.PERPEND_ROOT; vim.opt.rtp:prepend(root); package.path = root .. '/lua/?.lua;' .. root .. '/lua/?/init.lua;' .. package.path" \
         -u "$REPO_ROOT/init.lua" \
         "+lua local ok, snacks = pcall(require, 'snacks'); assert(ok, 'snacks.nvim failed to load'); assert(snacks.config.dashboard.enabled, 'snacks dashboard is not enabled'); assert(vim.fn.maparg('<leader>nd', 'n') ~= '', 'notifier keymap <leader>nd is missing'); assert(vim.fn.maparg('<leader>nh', 'n') ~= '', 'notifier keymap <leader>nh is missing')" \
+        "+lua local shell = vim.fn.split(vim.o.shell)[1] or ''; assert(shell ~= '' and vim.fn.executable(shell) == 1, 'configured shell is not executable: ' .. vim.o.shell)" \
         +qa 2>&1
 )" || {
     echo "Perpend smoke test FAILED" >&2
