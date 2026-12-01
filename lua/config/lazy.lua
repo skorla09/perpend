@@ -23,5 +23,6 @@ require("config.options")
 require("keymaps")
 require("config.autocmds")
 require("config.diagnostics")
+require("config.version")
 
 require("lazy").setup("plugins")

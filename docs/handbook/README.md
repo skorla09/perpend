@@ -64,10 +64,11 @@ The recommended reading order is:
 7. **Folder Structure** — Repository organization and responsibilities.
 8. **Plugin Guidelines** — Standards for evaluating and integrating plugins.
 9. **Milestones** — Lessons learned throughout the project's evolution.
-10. **Architecture Decision Records (ADRs)** — Significant engineering decisions and their rationale.
-11. **Research Notes** — Investigations and evaluations conducted before adopting new technologies.
-12. **Integration Patterns** — Guidance for optional, workflow-dependent features.
-13. **Agent Guide** — How agents and contributors operate within the repository.
+10. **Release Process** — How versions are chosen, tagged, and verified.
+11. **Architecture Decision Records (ADRs)** — Significant engineering decisions and their rationale.
+12. **Research Notes** — Investigations and evaluations conducted before adopting new technologies.
+13. **Integration Patterns** — Guidance for optional, workflow-dependent features.
+14. **Agent Guide** — How agents and contributors operate within the repository.
 
 Each chapter builds upon the previous one.
 

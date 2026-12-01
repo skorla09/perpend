@@ -6,6 +6,7 @@ set -Eeuo pipefail
 # For contributing, clone the full repository instead.
 
 REPO_URL="${REPO_URL:-https://github.com/skorla09/perpend.git}"
+REPO_REF="${REPO_REF:-main}"
 APP_NAME="${NVIM_APPNAME:-nvim}"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -43,6 +44,7 @@ Environment:
   NVIM_APPNAME       Neovim app name (default: nvim)
   NVIM_DIR           Install directory (default: $XDG_CONFIG_HOME/nvim)
   REPO_URL           Git repository to clone
+  REPO_REF           Git branch or tag to install (default: main)
   SKIP_BACKUP=1      Remove an existing config without backing it up
   SKIP_NVIM_CHECK=1  Skip the Neovim presence and version check
 
@@ -198,11 +200,11 @@ check_optional_dependencies
 
 say "Cloning Perpend..."
 TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/perpend.XXXXXX")"
-if ! git clone --depth 1 "$REPO_URL" "$TEMP_DIR/perpend"; then
-    die "failed to clone $REPO_URL"
+if ! git clone --depth 1 --branch "$REPO_REF" "$REPO_URL" "$TEMP_DIR/perpend"; then
+    die "failed to clone $REPO_URL ($REPO_REF)"
 fi
 
-for file in init.lua lua lsp; do
+for file in init.lua lua lsp VERSION; do
     if [[ ! -e "$TEMP_DIR/perpend/$file" ]]; then
         die "clone is missing expected file: $file"
     fi
@@ -229,6 +231,7 @@ mkdir -p "$DATA_DIR/undo"
 cp "$TEMP_DIR/perpend/init.lua" "$NVIM_DIR/"
 cp -R "$TEMP_DIR/perpend/lua" "$NVIM_DIR/"
 cp -R "$TEMP_DIR/perpend/lsp" "$NVIM_DIR/"
+cp "$TEMP_DIR/perpend/VERSION" "$NVIM_DIR/"
 
 if [[ -f "$TEMP_DIR/perpend/lazy-lock.json" ]]; then
     cp "$TEMP_DIR/perpend/lazy-lock.json" "$NVIM_DIR/"
@@ -236,14 +239,16 @@ else
     warn "lazy-lock.json was not found; plugins will resolve to their latest allowed versions"
 fi
 
-for file in init.lua lua lsp; do
+for file in init.lua lua lsp VERSION; do
     if [[ ! -e "$NVIM_DIR/$file" ]]; then
         die "$file was not installed correctly"
     fi
 done
 
+PERPEND_VERSION="$(cat "$NVIM_DIR/VERSION")"
+
 say ""
-say "Perpend installed successfully in $NVIM_DIR."
+say "Perpend $PERPEND_VERSION installed successfully in $NVIM_DIR."
 say ""
 say "Open Neovim to bootstrap plugins:"
 say "  nvim"

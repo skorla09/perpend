@@ -59,9 +59,10 @@ Environment:
   SKIP_BACKUP=1      Same as --no-backup
   FORCE=1            Same as --force
 
-The updater replaces init.lua, lua/, lsp/, and lazy-lock.json. Other files in
-the configuration directory are left untouched. The previous configuration is
-backed up to <path>.bak.<timestamp> unless backups are disabled.
+The updater replaces init.lua, lua/, lsp/, lazy-lock.json, and VERSION. Other
+files in the configuration directory are left untouched. The previous
+configuration is backed up to <path>.bak.<timestamp> unless backups are
+disabled.
 
 Perpend supports Linux, macOS, and WSL. Native Windows is not supported by
 this bash updater.
@@ -117,7 +118,7 @@ is_perpend_install() {
 validate_source() {
     local file
 
-    for file in init.lua lua lsp; do
+    for file in init.lua lua lsp VERSION; do
         if [[ ! -e "$SOURCE_DIR/$file" ]]; then
             die "source is missing expected file: $file"
         fi
@@ -173,7 +174,7 @@ report_changes() {
     local rel
     local found=0
 
-    for rel in init.lua lua lsp lazy-lock.json; do
+    for rel in init.lua lua lsp lazy-lock.json VERSION; do
         if [[ ! -e "$SOURCE_DIR/$rel" ]]; then
             warn "source does not contain $rel; it will be left unchanged"
             continue
@@ -234,11 +235,11 @@ apply_update() {
     local rel
 
     say "Updating $NVIM_DIR..."
-    for rel in init.lua lua lsp lazy-lock.json; do
+    for rel in init.lua lua lsp lazy-lock.json VERSION; do
         sync_path "$rel"
     done
 
-    for rel in init.lua lua lsp; do
+    for rel in init.lua lua lsp VERSION; do
         if [[ ! -e "$NVIM_DIR/$rel" ]]; then
             die "$rel was not updated correctly"
         fi
@@ -273,7 +274,7 @@ backup_config
 apply_update
 
 say ""
-say "Perpend updated successfully in $NVIM_DIR."
+say "Perpend $(cat "$NVIM_DIR/VERSION") updated successfully in $NVIM_DIR."
 if [[ -n "$BACKUP" ]]; then
     say "Previous configuration: $BACKUP"
 fi

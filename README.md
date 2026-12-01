@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, and semantic versioning with a documented release process is defined (ADR-006). Community onboarding remains.
 
 ---
 
@@ -168,6 +168,7 @@ The installer:
 - installs to `$XDG_CONFIG_HOME/nvim` by default,
 - backs up an existing config directory, file, or symlink to `<path>.bak.<timestamp>`,
 - copies `lazy-lock.json` so plugin versions match the repository,
+- copies `VERSION` and reports the installed version,
 - warns about missing optional tools but does not install them.
 
 Set `SKIP_BACKUP=1` to remove an existing config instead of backing it up.
@@ -191,11 +192,24 @@ The updater:
 
 - refuses to run when no Perpend installation exists (use `install.sh` for a fresh install),
 - backs up the existing config to `<path>.bak.<timestamp>`,
-- replaces `init.lua`, `lua/`, `lsp/`, and `lazy-lock.json`,
+- replaces `init.lua`, `lua/`, `lsp/`, `lazy-lock.json`, and `VERSION`,
 - leaves other files in the config directory untouched,
 - supports `--dry-run` to preview changes before writing anything.
 
 If you cloned the repository directly to `~/.config/nvim`, update it with `git pull` instead.
+
+### Versioning
+
+Perpend follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with annotated `v`-prefixed Git tags. `VERSION` records the installed version, `:PerpendVersion` prints it, and `CHANGELOG.md` lists notable changes (`ADR-006`).
+
+`install.sh` and `update.sh` track `main` by default. To install or update a specific release, set `REPO_REF`:
+
+```bash
+REPO_REF=v0.1.0 bash install.sh
+REPO_REF=v0.1.0 bash update.sh
+```
+
+Pinning is the supported way to hold a known state. Before `1.0.0`, minor releases may include breaking changes; read the changelog before upgrading. The procedure for cutting and verifying a release is in the [Release Process](docs/handbook/release-process.md) chapter.
 
 ### Clone (to contribute)
 
@@ -317,6 +331,8 @@ Leader key is `<Space>`. Neovim 0.12's default LSP mappings are preserved.
 perpend/
 ├── init.lua                 # Entry point
 ├── lazy-lock.json           # Pinned plugin versions (committed)
+├── VERSION                  # Current version
+├── CHANGELOG.md             # Notable changes by release
 ├── stylua.toml              # Lua formatting (two-space indentation)
 ├── install.sh               # Installation script
 ├── update.sh                # Update script for existing installations
@@ -352,6 +368,7 @@ Start with the [Handbook](docs/handbook/README.md) — it tells the full story.
 | [Folder Structure](docs/handbook/folder-structure.md) | Repository layout and responsibilities |
 | [Plugin Guidelines](docs/handbook/plugin-guidelines.md) | Standards for evaluating and integrating plugins |
 | [Milestones](docs/handbook/milestones.md) | Lessons learned throughout the project |
+| [Release Process](docs/handbook/release-process.md) | How versions are chosen, tagged, and verified |
 | [Architecture Decision Records](docs/adr/) | Significant engineering decisions |
 | [Research Notes](docs/handbook/research-notes.md) | Investigations behind adopted technologies |
 | [Integration Patterns](docs/handbook/integration-patterns.md) | Guidance for optional workflow features |

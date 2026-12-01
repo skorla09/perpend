@@ -41,13 +41,15 @@ The directories mirror the separation:
 - `init.lua` — the single entry point; loads `config.lazy`.
 - `lua/config/lazy.lua` — bootstraps lazy.nvim, loads the global config and keymaps, then calls `require("lazy").setup("plugins")`.
 - `lazy-lock.json` — pinned plugin versions managed by lazy.nvim. It is committed so installations are reproducible (`ADR-005`).
+- `VERSION` — the current version, following Semantic Versioning (`ADR-006`).
+- `CHANGELOG.md` — notable user-facing changes by release, in Keep a Changelog form.
 - `stylua.toml` — StyLua configuration; two-space indentation for all Lua files.
 - `install.sh` — installs the runtime files into the Neovim config directory.
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `docs/` — the Handbook and Architecture Decision Records.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
-- `scripts/smoke.sh` — headless startup test with dashboard, notifier, and configured-shell assertions.
+- `scripts/smoke.sh` — headless startup test with dashboard, notifier, configured-shell, and version assertions.
 - Root-level scratch files (`*.tsx`, `*.js`, `*.py`, etc.) are not part of the configuration and are ignored only at the repository root.
 
 ---
@@ -63,6 +65,7 @@ Editor behavior and plugin options.
 | `diagnostics.lua`    | Diagnostics presentation (`vim.diagnostic.config`) |
 | `lsp.lua`            | Enables LSP servers via `vim.lsp.enable()` |
 | `lazy.lua`           | lazy.nvim bootstrap and global requires |
+| `version.lua`        | `VERSION` lookup and the `:PerpendVersion` command |
 | `<plugin>.lua`       | Setup options for a plugin, returned as a table for `opts`/`config()` |
 
 Disabled plugin options are left as commented-out lines with the reason (see the optional fzf sorter in `lua/plugins/telescope.lua` and the disabled `lua/plugins/startup.lua`).
@@ -124,7 +127,7 @@ before plugin runtime files and would lose overlapping keys (N-024).
 
 Preserved knowledge.
 
-- `docs/handbook/` — the Perpend Handbook (philosophy, vision, principles, architecture, roadmap, style guide, folder structure, plugin guidelines, milestones, research notes, integration patterns, agent guide).
+- `docs/handbook/` — the Perpend Handbook (philosophy, vision, principles, architecture, roadmap, style guide, folder structure, plugin guidelines, milestones, release process, research notes, integration patterns, agent guide).
 - `docs/adr/` — Architecture Decision Records (`NNN-topic.md`).
 
 ---
@@ -138,6 +141,7 @@ Preserved knowledge.
   config already defines that key, override it with `vim.lsp.config()` in
   `lua/config/lsp.lua` (N-024).
 - A significant decision? → an ADR.
+- A new release? → follow `docs/handbook/release-process.md` and update `VERSION` and `CHANGELOG.md`.
 - Significant findings from research? → `docs/handbook/research-notes.md`.
 
 When a new capability does not fit this layout, that is a signal that the architecture needs to evolve deliberately, not that a file should be placed arbitrarily.

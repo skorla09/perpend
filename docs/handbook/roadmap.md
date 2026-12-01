@@ -155,8 +155,9 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 - Bash language server and shellcheck ownership (N-026)
 - One-time missing-server install hint on matching filetypes
 - Installation and update scripts (`install.sh`, `update.sh`)
+- Semantic versioning, a `VERSION` file, `:PerpendVersion`, and a documented release process (ADR-006, N-027)
 
-The release process, versioning, and community onboarding remain.
+Community onboarding remains.
 
 ---
 

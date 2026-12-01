@@ -23,6 +23,7 @@ OUTPUT="$(
         -u "$REPO_ROOT/init.lua" \
         "+lua local ok, snacks = pcall(require, 'snacks'); assert(ok, 'snacks.nvim failed to load'); assert(snacks.config.dashboard.enabled, 'snacks dashboard is not enabled'); assert(vim.fn.maparg('<leader>nd', 'n') ~= '', 'notifier keymap <leader>nd is missing'); assert(vim.fn.maparg('<leader>nh', 'n') ~= '', 'notifier keymap <leader>nh is missing')" \
         "+lua local shell = vim.fn.split(vim.o.shell)[1] or ''; assert(shell ~= '' and vim.fn.executable(shell) == 1, 'configured shell is not executable: ' .. vim.o.shell)" \
+        "+lua local version = require('config.version').get(); assert(version:match('^%d+%.%d+%.%d+'), 'VERSION is missing or invalid: ' .. version); assert(vim.fn.exists(':PerpendVersion') == 2, 'PerpendVersion command is missing')" \
         +qa 2>&1
 )" || {
     echo "Perpend smoke test FAILED" >&2

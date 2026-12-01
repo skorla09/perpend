@@ -386,6 +386,25 @@ Each note identifies the relevant version, source, and date so that another engi
 
 ---
 
+## N-027: Versioning and release notes
+
+- **Technology:** Semantic Versioning, Keep a Changelog, Git tags, GitHub Releases
+- **Version Investigated:** Semantic Versioning 2.0.0; Keep a Changelog 1.1.0
+- **Perpend Version:** — (Phase IV implementation)
+- **Source:** [semver.org](https://semver.org/spec/v2.0.0.html) specification; [keepachangelog.com](https://keepachangelog.com/en/1.1.0/); Git and GitHub release documentation
+- **Finding:**
+  - Semantic Versioning requires a declared public API. For Perpend, that surface is the keymaps, configuration options, user commands, and installer behavior rather than a Lua library API.
+  - `0.y.z` is initial development, where anything may change. The SemVer FAQ recommends starting at `0.1.0`, and `1.0.0` marks the point where the public API is considered stable.
+  - A `v` prefix is a Git tag convention, not part of the SemVer string. `v0.1.0` is a tag name; `0.1.0` is the version.
+  - Keep a Changelog recommends an `Unreleased` section that is moved into a dated release heading, ISO 8601 dates, and explicit `Added`/`Changed`/`Deprecated`/`Removed`/`Fixed`/`Security` groups. It warns against using commit logs as changelogs and asks maintainers to list deprecations, removals, and breaking changes.
+  - GitHub Releases turn a tag into rich notes, but the result is not portable outside GitHub. A repository `CHANGELOG.md` stays discoverable in a clone and can be read without a network request.
+  - Annotated tags record a tagger, date, and message, which makes them more useful as release references than lightweight tags.
+- **Impact:** Perpend records its version in `VERSION`, tags releases from `main` as `vX.Y.Z`, keeps `CHANGELOG.md` in Keep a Changelog form, and lets `install.sh`/`update.sh` select a tag through `REPO_REF`. `:PerpendVersion` exposes the installed version.
+- **Conclusion:** Semantic Versioning 2.0.0 with Keep a Changelog 1.1.0 fits a configuration distribution: it is tool-free, Git-native, and gives users a stable reference. The decision is recorded in `ADR-006`.
+- **Date:** 2026-11-30
+
+---
+
 # MAINTAINING THIS CHAPTER
 
 New findings should be appended with a new `N-NNN` number following the format above. When later research corrects an earlier finding, preserve the original note, clearly mark the newer information, and record the relevant version or date. Do not let obsolete knowledge appear as current guidance (`agent-guide.md` section 3.8).
