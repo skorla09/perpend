@@ -28,7 +28,7 @@
 
 ## 4. Release Execution
 
-- [ ] 4.1 Merge the working branch into `main`
+- [x] 4.1 Merge the working branch into `main`
 - [ ] 4.2 Confirm the first release version and update `VERSION` and `CHANGELOG.md`
 - [ ] 4.3 Create and push the annotated tag
 - [ ] 4.4 Publish the GitHub release and verify the tagged install

@@ -159,6 +159,8 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 
 Community onboarding remains.
 
+The first release is paused. Resume from `openspec/changes/first-release-plan.md`.
+
 ---
 
 ## Looking Ahead
