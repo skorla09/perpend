@@ -18,6 +18,7 @@
 - [x] 3.3 Verify all buttons work (Find File opens Telescope, etc.)
 - [x] 3.4 Verify Telescope keymaps still work from normal mode
 - [x] 3.5 Verify startup stats display
+- [x] 3.6 Add automated dashboard regression checks to `scripts/smoke.sh`
 
 ## 4. Documentation
 

@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. `install.sh` and `update.sh` are already available; release process, versioning, and community onboarding remain. Phase IV also covers framework-aware language servers (Vue, Svelte, Astro, MDX) and missing-server install hints.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, and semantic versioning with a documented release process is defined (ADR-006). Community onboarding remains.
 
 ---
 
@@ -98,22 +98,44 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — Telescope live grep
 - [fd](https://github.com/sharkdp/fd) — Telescope file finder
 - [Node.js](https://nodejs.org/) — required by some LSP servers and formatters
-- A clipboard provider — `wl-copy`/`xclip`/`xsel` on Linux, `pbcopy` on macOS
+- A clipboard provider — `wl-copy`/`xclip`/`xsel` on Linux, `pbcopy` on macOS, or `clip.exe`/`powershell.exe` on WSL (set `g:clipboard`; see `:h clipboard-wsl`)
 
 ### LSP servers (on `$PATH`)
 
 Perpend does not use Mason. Install these manually:
 
-| Language   | Binary                        |
-| ---------- | ----------------------------- |
-| Lua        | `lua-language-server`         |
-| TypeScript | `vtsls`                       |
-| HTML       | `vscode-html-language-server` |
-| CSS        | `vscode-css-language-server`  |
+| Language   | Binary                        | Package                              |
+| ---------- | ----------------------------- | ------------------------------------ |
+| Lua        | `lua-language-server`         | platform package                     |
+| Bash       | `bash-language-server`        | `bash-language-server`               |
+| TypeScript | `vtsls`                       | `@vtsls/language-server`             |
+| HTML       | `vscode-html-language-server` | `vscode-langservers-extracted`       |
+| CSS        | `vscode-css-language-server`  | `vscode-langservers-extracted`       |
+| Vue        | `vue-language-server`         | `@vue/language-server`               |
+| Svelte     | `svelteserver`                | `svelte-language-server`             |
+| Astro      | `astro-ls`                    | `@astrojs/language-server`           |
+| MDX        | `mdx-language-server`         | `@mdx-js/language-server`            |
+
+The Bash and framework servers are optional. When a matching file opens and the
+binary cannot be found (on `$PATH`, or in `node_modules/.bin` for configs that
+support project-local binaries), Perpend shows a one-time hint with the install
+command in a notification and briefly in the statusline.
+
+- Vue support needs `vtsls`; Perpend registers `@vue/typescript-plugin` when it
+  can find the package locally or in the global npm root.
+- Astro needs TypeScript `<= 6.x` (workspace or global). TypeScript 7 removed
+  `tsserverlibrary.js`, so `typescript.tsdk` cannot resolve.
+- Treesitter parsers for Svelte and Astro are marked unstable upstream and MDX
+  has no parser, so syntax highlighting for those formats falls back to
+  Neovim's defaults.
 
 ### Formatters and linters (optional)
 
-`stylua`, `prettierd`/`prettier`, `eslint_d`, `markdownlint-cli2`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
+`stylua`, `prettierd`/`prettier`, `eslint_d`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
+
+Markdown linting is disabled by default: `markdownlint-cli2` is commented out in `lua/config/nvim-lint.lua`.
+
+`shellcheck` is the single shell linter: `nvim-lint` runs it for `sh` and `zsh`, and `bashls`'s built-in shellcheck integration is disabled so the same diagnostic is not published twice.
 
 ### Supported platforms
 
@@ -146,6 +168,7 @@ The installer:
 - installs to `$XDG_CONFIG_HOME/nvim` by default,
 - backs up an existing config directory, file, or symlink to `<path>.bak.<timestamp>`,
 - copies `lazy-lock.json` so plugin versions match the repository,
+- copies `VERSION` and reports the installed version,
 - warns about missing optional tools but does not install them.
 
 Set `SKIP_BACKUP=1` to remove an existing config instead of backing it up.
@@ -169,11 +192,24 @@ The updater:
 
 - refuses to run when no Perpend installation exists (use `install.sh` for a fresh install),
 - backs up the existing config to `<path>.bak.<timestamp>`,
-- replaces `init.lua`, `lua/`, `lsp/`, and `lazy-lock.json`,
+- replaces `init.lua`, `lua/`, `lsp/`, `lazy-lock.json`, and `VERSION`,
 - leaves other files in the config directory untouched,
 - supports `--dry-run` to preview changes before writing anything.
 
 If you cloned the repository directly to `~/.config/nvim`, update it with `git pull` instead.
+
+### Versioning
+
+Perpend follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with annotated `v`-prefixed Git tags. `VERSION` records the installed version, `:PerpendVersion` prints it, and `CHANGELOG.md` lists notable changes (`ADR-006`).
+
+`install.sh` and `update.sh` track `main` by default. To install or update a specific release, set `REPO_REF`:
+
+```bash
+REPO_REF=v0.1.0 bash install.sh
+REPO_REF=v0.1.0 bash update.sh
+```
+
+Pinning is the supported way to hold a known state. Before `1.0.0`, minor releases may include breaking changes; read the changelog before upgrading. The procedure for cutting and verifying a release is in the [Release Process](docs/handbook/release-process.md) chapter.
 
 ### Clone (to contribute)
 
@@ -295,6 +331,9 @@ Leader key is `<Space>`. Neovim 0.12's default LSP mappings are preserved.
 perpend/
 ├── init.lua                 # Entry point
 ├── lazy-lock.json           # Pinned plugin versions (committed)
+├── VERSION                  # Current version
+├── CHANGELOG.md             # Notable changes by release
+├── stylua.toml              # Lua formatting (two-space indentation)
 ├── install.sh               # Installation script
 ├── update.sh                # Update script for existing installations
 ├── AGENTS.md                # Agent operating rules
@@ -325,6 +364,14 @@ Start with the [Handbook](docs/handbook/README.md) — it tells the full story.
 | [Principles](docs/handbook/principles.md) | The values that guide every decision |
 | [Architecture](docs/handbook/architecture.md) | How the project is organized |
 | [Roadmap](docs/handbook/roadmap.md) | Current milestones and future direction |
+| [Style Guide](docs/handbook/style-guide.md) | Coding and writing conventions |
+| [Folder Structure](docs/handbook/folder-structure.md) | Repository layout and responsibilities |
+| [Plugin Guidelines](docs/handbook/plugin-guidelines.md) | Standards for evaluating and integrating plugins |
+| [Milestones](docs/handbook/milestones.md) | Lessons learned throughout the project |
+| [Release Process](docs/handbook/release-process.md) | How versions are chosen, tagged, and verified |
+| [Architecture Decision Records](docs/adr/) | Significant engineering decisions |
+| [Research Notes](docs/handbook/research-notes.md) | Investigations behind adopted technologies |
+| [Integration Patterns](docs/handbook/integration-patterns.md) | Guidance for optional workflow features |
 | [Agent Guide](docs/handbook/agent-guide.md) | How to work within the repository |
 
 ---

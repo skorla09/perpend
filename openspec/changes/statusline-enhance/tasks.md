@@ -3,8 +3,8 @@
 ## 1. Statusline Implementation
 
 - [x] 1.1 Update `lua/config/lualine.lua` with enhanced sections
-- [x] 1.2 Add section separators (, )
-- [x] 1.3 Add component separators (, )
+- [x] 1.2 Set section separators to empty strings (deliberate: no Nerd Font dependency)
+- [x] 1.3 Set component separators to empty strings (deliberate: no Nerd Font dependency)
 - [x] 1.4 Configure each section explicitly
 
 ## 2. Testing

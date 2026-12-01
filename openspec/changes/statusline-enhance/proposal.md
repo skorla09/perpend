@@ -9,7 +9,7 @@ Enhance the statusline with additional sections showing LSP server status, inden
 ## Benefits
 - Better visibility into LSP server connections
 - Clearer file position information
-- More professional appearance with proper separators
+- Cleaner layout through explicit sections
 
 ## Alternatives Considered
 - Keep minimal config (rejected: doesn't meet developer needs)

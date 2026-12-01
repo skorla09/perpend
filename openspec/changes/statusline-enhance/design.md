@@ -41,3 +41,10 @@
 2. Check all sections show information
 3. Test with different file types
 4. Verify colorscheme compatibility
+
+## Implementation Outcome (2026-11-17)
+
+The delivered config in `lua/config/lualine.lua` differs from this plan:
+
+- Section and component separators are empty strings. The plan called for Nerd Font glyphs, but the implementation keeps the statusline glyph-free so it renders in any terminal font.
+- The LSP server-name and indentation components were not added. The delivered sections are mode, branch/diff/diagnostics, filename, encoding/fileformat/filetype, progress, and location.

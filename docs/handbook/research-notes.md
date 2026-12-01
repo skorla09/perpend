@@ -21,7 +21,8 @@ Each note identifies the relevant version, source, and date so that another engi
 - **Perpend Version:** Neovim 0.12.2
 - **Source:** Neovim documentation and running implementation
 - **Finding:** `vim.lsp.enable()` enables a server from the default config, and `vim.lsp.config()` provides per-server configuration consumed natively. This removes the need for `nvim-lspconfig`'s `require("lspconfig").X.setup()` pattern for enabling and configuration.
-- **Impact:** Perpend enables servers via `config/lsp.lua` iterating `pcall(vim.lsp.enable, server)` and stores per-server options in `lsp/:lua_ls.lua`. `nvim-lspconfig` is installed (`lazy = false`) only for utility commands like `:LspInfo`.
+- **Impact:** Perpend enables servers via `config/lsp.lua` iterating `pcall(vim.lsp.enable, server)` and stores per-server options in `lsp/lua_ls.lua`. `nvim-lspconfig` is installed (`lazy = false`) only for utility commands like `:LspInfo`.
+  - **Update (2026-11-17):** On Neovim 0.12.6 the pinned `nvim-lspconfig` no longer defines `:LspInfo` or `:LspLog`; the native `:lsp` command makes the plugin return early. Use `:checkhealth vim.lsp` and `vim.lsp.log.get_filename()` instead. The plugin is still installed for its built-in `lsp/` server definitions. See N-025.
 - **Conclusion:** Sticking with the native API is recommended. Decision recorded in `ADR-004`.
 - **Date:** 2026-08-19
 
@@ -85,7 +86,7 @@ Each note identifies the relevant version, source, and date so that another engi
 - **Perpend Version:** current
 - **Source:** Project conventions documented in `AGENTS.md`
 - **Finding:** Disabled or experimental configuration kept as commented-out lines with an explanatory note preserves context and makes re-enabling intentional. Examples: `config/telescope.lua` (setup + fzf extension commented out), `config/neo-tree.lua` (`opts` commented out), `plugins/which-key.lua` (`keys` commented out).
-  - **Update (2026-11-16):** The telescope example is obsolete — `config/telescope.lua` is now wired through `opts`; only the optional fzf sorter remains commented out. See N-023. The neo-tree example is also obsolete: `config/neo-tree.lua` was a no-op (sole setting `hijack_netrw_behavior = "open_default"` is already the default) and was deleted, so neo-tree now runs on upstream defaults with no config file. The convention still stands for genuinely disabled config such as `plugins/startup.lua`.
+  - **Update (2026-11-16):** The telescope example is obsolete — `config/telescope.lua` is now wired through `opts`; only the optional fzf sorter remains commented out. See N-023. The neo-tree example is also obsolete: `config/neo-tree.lua` was a no-op (sole setting `hijack_netrw_behavior = "open_default"` is already the default) and was deleted, so neo-tree now runs on upstream defaults with no config file. The which-key example is obsolete too: `lua/plugins/which-key.lua` now wires `keys` normally. The convention still stands for genuinely disabled config such as `lua/plugins/startup.lua` and the fzf sorter in `lua/plugins/telescope.lua`.
 - **Impact:** Contributors find rejected or deferred options next to their decision instead of lost to history.
 - **Conclusion:** Keep the convention; captured in `plugin-guidelines.md`.
 - **Date:** 2026-08-19
@@ -191,6 +192,7 @@ Each note identifies the relevant version, source, and date so that another engi
 - **Source:** lualine.nvim documentation and best practices
 - **Finding:** Minimal `theme = "auto"` configuration lacks essential developer information. Enhanced configuration with explicit sections, separators, and components provides better visibility into file state, LSP connections, and editing context.
 - **Impact:** Perpend enhances lualine.nvim with proper section separators (, ), component separators (, ), and explicit section configuration.
+  - **Update (2026-11-17):** The delivered config sets both separator pairs to empty strings, so the statusline stays glyph-free and readable in any terminal font. The enhancement is the explicit section/component layout; LSP server-name and indentation components were not added. `AGENTS.md` and `lua/config/lualine.lua` now describe the delivered result.
 - **Conclusion:** Enhanced lualine.nvim configuration adopted. Decision documented in openspec change `statusline-enhance`.
 - **Date:** 2026-09-14
 
@@ -321,6 +323,85 @@ Each note identifies the relevant version, source, and date so that another engi
 - **Impact:** Perpend wires the existing `config/telescope.lua` through `opts`, adds `cmd = "Telescope"` so the dashboard's ex-command actions work on a fresh session, and keeps the optional fzf-native sorter commented out with its reason. Enabling it would add a `make` + C compiler requirement to every install, conflicting with the portable install workflow; if it is enabled later, it needs `build = "make"` plus a `pcall`-guarded `load_extension("fzf")` so a missing build degrades to the Lua sorter instead of erroring on every picker.
 - **Conclusion:** Telescope is required by `keymaps/find/telescope.lua` (the only picker in Perpend) and is still maintained. Configure it through `opts`, not a hand-written `config` that re-calls `setup()`. Revisit fzf-native only if fuzzy-match throughput becomes a measured problem. Supersedes the telescope example in N-006.
 - **Date:** 2026-11-16
+
+---
+
+## N-024: Framework language servers — Vue, Svelte, Astro, and MDX
+
+- **Technology:** `vue_ls`, `svelte`, `astro`, `mdx_analyzer`, `vtsls`, Neovim native LSP config resolution
+- **Version Investigated:** Neovim 0.12.6; `nvim-lspconfig` `05588aab`; `@vue/language-server` 3.3.14; `svelte-language-server` 0.18.6; `@astrojs/language-server` 2.17.3; `@mdx-js/language-server` 0.6.4; `@vtsls/language-server` 0.3.0
+- **Perpend Version:** — (Phase IV implementation)
+- **Source:** `nvim-lspconfig` server configs for `vue_ls`, `vtsls`, `svelte`, `astro`, and `mdx_analyzer`; `vuejs/language-tools` Neovim wiki; `yioneko/vtsls` README; `nvim-treesitter` parser list; Neovim runtime `vim/lsp.lua`; headless verification
+- **Finding:**
+  - `vue_ls` (Vue 3 by default) manages only HTML/CSS sections. Since Vue language tools 3.0 it no longer supports takeover mode: TypeScript requires `vtsls` plus `@vue/typescript-plugin` in `settings.vtsls.tsserver.globalPlugins`. The plugin `location` must be a real path; a workspace `node_modules/@vue/language-server` or the global npm package both work.
+  - `nvim-lspconfig`'s `vtsls` filetypes omit `vue`; `mdx_analyzer` lists only `mdx`. Both need overriding.
+  - Neovim merges every `lsp/<name>.lua` on `runtimepath` with `vim.tbl_deep_extend("force", ...)` and later entries win. The user config directory precedes plugin directories, so a local `lsp/vtsls.lua` loses overlapping keys to `nvim-lspconfig`'s copy. Verified with two temporary runtime directories: the later directory's `filetypes` won. `vim.lsp.config()` has the highest precedence and is the supported override path.
+  - `svelte`, `astro`, `html`, and `cssls` define `cmd` as a function that prefers `<root>/node_modules/.bin`. A missing-server check that only calls `vim.fn.executable()` would report false negatives for workspace installs. `vue_ls` and `mdx_analyzer` use table commands, so a project-local copy there is not enough; the hint must only consult `node_modules/.bin` for function-based configs.
+  - `Client.create()` binds `client.settings` to `config.settings` *before* `before_init` runs. Replacing `config.settings` inside `before_init` therefore leaves `client.settings` (what `workspace/configuration` reads) stale. The config must define a `settings` table up front and `before_init` must mutate it in place.
+  - Neovim 0.12 does not detect `.mdx` (`vim.filetype.match({ filename = "test.mdx" })` returns `nil`). `conform.nvim` already maps the `markdown.mdx` filetype, so detection uses that name instead of `mdx`.
+  - The Astro server requires a resolvable `typescript.tsdk`. TypeScript 7.x dropped `tsserverlibrary.js`, so a TS 7 global or workspace install breaks startup; pin TS `<= 6.x` or use the workspace's TS 6 until upstream supports 7.
+  - `nvim-treesitter` marks the Svelte and Astro parsers unstable and has no MDX parser. Highlighting for these formats falls back to Neovim's defaults without erroring, because the existing `FileType` autocmd wraps `vim.treesitter.start` in `pcall`.
+  - A missing server binary produces a generic spawn error from Neovim the first time a matching buffer opens. It names the command but not the package, and repeats for every attach attempt; the actionable install hint complements it rather than replacing it.
+- **Impact:** Perpend enables the four framework servers, extends `vtsls` with the `vue` filetype and Vue plugin, extends `mdx_analyzer` with `markdown.mdx`, detects `.mdx` as `markdown.mdx`, and adds a one-time per-server install hint. Server overrides live in `config/lsp.lua` through `vim.lsp.config()`; `lsp/lua_ls.lua` remains a per-server file because it only adds non-conflicting keys.
+- **Conclusion:** Native configuration stays viable for framework support without Mason. The remaining caveats are upstream constraints (Vue 2, Astro with TS 7) and are documented in the README rather than worked around in the configuration.
+- **Date:** 2026-11-17
+
+---
+
+## N-025: Neovim 0.12 `:lsp` command hides nvim-lspconfig's `:LspInfo` and `:LspLog`
+
+- **Technology:** Neovim `:lsp` command, `nvim-lspconfig` plugin helpers
+- **Version Investigated:** Neovim 0.12.6; `nvim-lspconfig` `05588aab`
+- **Perpend Version:** — (documentation correction)
+- **Source:** Neovim `:help lsp-commands`; `nvim-lspconfig/plugin/lspconfig.lua` at the pinned commit; local `:verbose command` and `exists()` checks
+- **Finding:**
+  - Neovim 0.12 added a native `:lsp` command with `enable`, `disable`, `restart`, and `stop` subcommands.
+  - `nvim-lspconfig`'s plugin file starts with `if vim.fn.exists(':lsp') == 2 then return end`. Since Neovim 0.12 satisfies that check, the plugin sets `vim.g.lspconfig = 1` and returns before creating its `:LspInfo` and `:LspLog` user commands.
+  - Verified locally: `:verbose command LspInfo` and `:verbose command LspLog` both report no user-defined commands, and executing either raises `E492: Not an editor command`.
+  - `:LspInfo` was only an alias for `:checkhealth vim.lsp`; the health view remains available directly. The log is available at `vim.lsp.log.get_filename()` (`~/.local/state/nvim/lsp.log` by default). Client inspection uses `vim.lsp.get_clients()`, and control uses `:lsp restart|stop`.
+  - `nvim-lspconfig` still contributes its `lsp/` runtime directory, which holds the built-in server definitions Perpend relies on.
+- **Impact:** Perpend documentation must not promise `:LspInfo`/`:LspLog`. `AGENTS.md`, `ADR-004`, and N-001 now point to `:checkhealth vim.lsp` and `vim.lsp.log.get_filename()`. No runtime change: LSP configuration and the framework servers are unaffected.
+- **Conclusion:** Treat `:checkhealth vim.lsp` as the supported server overview on Neovim 0.12+, regardless of whether a future `nvim-lspconfig` revision restores the aliases. Revisit only if upstream reintroduces the commands without the `:lsp` guard.
+- **Date:** 2026-11-17
+
+---
+
+## N-026: Bash language server and shellcheck ownership
+
+- **Technology:** `bashls` (bash-language-server), `shellcheck`, `nvim-lint`, Neovim native LSP config resolution
+- **Version Investigated:** Neovim 0.12.6; `nvim-lspconfig` `05588aab`; bash-language-server upstream `main` (not installed locally)
+- **Perpend Version:** — (Phase IV implementation)
+- **Source:** `nvim-lspconfig/lsp/bashls.lua` at the pinned commit; `bash-lsp/bash-language-server` README and `server/src/config.ts`; headless `vim.filetype.match` and `vim.lsp.config` checks
+- **Finding:**
+  - Neovim resolves `.sh` buffers to filetype `sh`, not `bash`. The pinned `bashls` config lists `filetypes = { "bash", "sh" }`, so one server covers both.
+  - `bashls` uses a table `cmd` (`{ "bash-language-server", "start" }`). The existing missing-server hint therefore checks only `$PATH` for this server and correctly ignores `node_modules/.bin`.
+  - Upstream installs with `npm install -g bash-language-server` and requires Node.js 20 or newer.
+  - When `shellcheck` is on `$PATH`, `bashls` invokes it automatically (`bashIde.shellcheckPath` defaults to `"shellcheck"`). Perpend already runs `shellcheck` through `nvim-lint` for `sh` and `zsh`, so both paths would publish the same diagnostic.
+  - Setting `bashIde.shellcheckPath = ""` disables the server's linting. `vim.lsp.config("bashls", ...)` deep-merges with the plugin definition: verified headlessly that `cmd`, `filetypes`, and `globPattern` survive the partial override.
+  - `bashls` also supports `shfmt` for formatting when it is installed. Perpend leaves shell formatting out of this change; no conform entry was added.
+  - A one-time toast inherits the global 3-second notifier timeout from `lua/plugins/dashboard.lua` and is easy to miss. snacks.nvim accepts a per-notification `timeout`, so Perpend raises this hint to 10 seconds and mirrors it in a temporary statusline segment that clears after the same duration.
+- **Impact:** Perpend enables `bashls` and adds it to the `servers` table, so shell buffers get completion, hover, navigation, rename, and workspace symbols, and a missing binary produces the one-time install hint in a notification and the statusline. The `bashIde.shellcheckPath = ""` override keeps `nvim-lint` as the single shellcheck owner.
+- **Conclusion:** The shell server follows ADR-004 like every other server: installed on `$PATH`, enabled with `vim.lsp.enable()`, and extended with `vim.lsp.config()` only where the built-in definition needs a Perpend-specific override. Shell formatting remains a separate, optional concern.
+- **Date:** 2026-11-28
+
+---
+
+## N-027: Versioning and release notes
+
+- **Technology:** Semantic Versioning, Keep a Changelog, Git tags, GitHub Releases
+- **Version Investigated:** Semantic Versioning 2.0.0; Keep a Changelog 1.1.0
+- **Perpend Version:** — (Phase IV implementation)
+- **Source:** [semver.org](https://semver.org/spec/v2.0.0.html) specification; [keepachangelog.com](https://keepachangelog.com/en/1.1.0/); Git and GitHub release documentation
+- **Finding:**
+  - Semantic Versioning requires a declared public API. For Perpend, that surface is the keymaps, configuration options, user commands, and installer behavior rather than a Lua library API.
+  - `0.y.z` is initial development, where anything may change. The SemVer FAQ recommends starting at `0.1.0`, and `1.0.0` marks the point where the public API is considered stable.
+  - A `v` prefix is a Git tag convention, not part of the SemVer string. `v0.1.0` is a tag name; `0.1.0` is the version.
+  - Keep a Changelog recommends an `Unreleased` section that is moved into a dated release heading, ISO 8601 dates, and explicit `Added`/`Changed`/`Deprecated`/`Removed`/`Fixed`/`Security` groups. It warns against using commit logs as changelogs and asks maintainers to list deprecations, removals, and breaking changes.
+  - GitHub Releases turn a tag into rich notes, but the result is not portable outside GitHub. A repository `CHANGELOG.md` stays discoverable in a clone and can be read without a network request.
+  - Annotated tags record a tagger, date, and message, which makes them more useful as release references than lightweight tags.
+- **Impact:** Perpend records its version in `VERSION`, tags releases from `main` as `vX.Y.Z`, keeps `CHANGELOG.md` in Keep a Changelog form, and lets `install.sh`/`update.sh` select a tag through `REPO_REF`. `:PerpendVersion` exposes the installed version.
+- **Conclusion:** Semantic Versioning 2.0.0 with Keep a Changelog 1.1.0 fits a configuration distribution: it is tool-free, Git-native, and gives users a stable reference. The decision is recorded in `ADR-006`.
+- **Date:** 2026-11-30
 
 ---
 

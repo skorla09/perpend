@@ -42,7 +42,7 @@ Keymaps
 
 ↓
 
-Implementation
+Documentation
 
 Each layer depends on the layers beneath it while remaining responsible only for its own concerns
 
