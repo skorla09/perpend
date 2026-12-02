@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - HTML and CSS servers now attach to `.xhtml` and `.sass` buffers, so the missing-server hint also fires for those filetypes.
+- `install.sh` refuses to run when the config directory is a symlink instead of silently replacing it with a standalone copy.
 - `mdx_analyzer` no longer declares the nonexistent `mdx` filetype, which produced an `Unknown filetype` warning in `:checkhealth vim.lsp`.
 
 ## [0.1.0] - 2026-12-01

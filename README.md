@@ -209,7 +209,8 @@ The installer:
 - refuses to run without Neovim 0.12+ (set `SKIP_NVIM_CHECK=1` to bypass the check),
 - respects `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, and `NVIM_APPNAME`,
 - installs to `$XDG_CONFIG_HOME/nvim` by default,
-- backs up an existing config directory, file, or symlink to `<path>.bak.<timestamp>`,
+- backs up an existing config directory or file to `<path>.bak.<timestamp>`,
+- refuses to install when the config directory is a symlink (development setup),
 - copies `lazy-lock.json` so plugin versions match the repository,
 - copies `VERSION` and reports the installed version,
 - warns about missing optional tools but does not install them.
@@ -285,7 +286,7 @@ With a symlinked config:
 - validate before reloading with `bash scripts/smoke.sh` and a headless `nvim` run;
 - treat branch switches, `git stash`, and `git checkout -- .` as live-config edits;
 - update with `git pull` rather than `update.sh`, which refuses symlinks by design;
-- do not run `install.sh` — it would replace the symlink with a standalone copy.
+- `install.sh` refuses to run against a symlink; it writes a standalone copy.
 
 `install.sh` remains the user-facing installation path; the symlink is the maintainer workflow.
 

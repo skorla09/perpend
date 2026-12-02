@@ -187,6 +187,12 @@ if [[ -z "$NVIM_DIR" || "$NVIM_DIR" == "/" || "$NVIM_DIR" == "$HOME" ]]; then
     die "refusing to install to '$NVIM_DIR'"
 fi
 
+# A symlinked config is a development setup: edits live in a checkout. Writing
+# a standalone copy would silently detach it from that checkout.
+if [[ -L "$NVIM_DIR" ]]; then
+    die "$NVIM_DIR is a symlink; install.sh writes a standalone copy. Remove the symlink or set NVIM_DIR to a real directory."
+fi
+
 trap cleanup EXIT
 trap 'code=$?; printf "Error: command failed on line %s (exit %s)\n" "$LINENO" "$code" >&2; exit "$code"' ERR
 
