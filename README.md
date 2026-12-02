@@ -133,6 +133,8 @@ with the install command in a notification and briefly in the statusline.
   can find the package locally or in the global npm root.
 - Astro needs TypeScript `<= 6.x` (workspace or global). TypeScript 7 removed
   `tsserverlibrary.js`, so `typescript.tsdk` cannot resolve.
+- MDX needs TypeScript in the project: `mdx_analyzer` resolves `tsdk` from the
+  project root, so `.mdx` gets no server without `node_modules/typescript`.
 - Treesitter parsers for Svelte and Astro are marked unstable upstream and MDX
   has no parser, so syntax highlighting for those formats falls back to
   Neovim's defaults.
