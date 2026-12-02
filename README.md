@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, and semantic versioning with a documented release process is defined (ADR-006). Community onboarding remains.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, `v0.1.0` is released, and semantic versioning with a documented release process and branching model is defined (ADR-006, ADR-007). Community onboarding remains.
 
 ---
 
@@ -202,22 +202,28 @@ If you cloned the repository directly to `~/.config/nvim`, update it with `git p
 
 Perpend follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with annotated `v`-prefixed Git tags. `VERSION` records the installed version, `:PerpendVersion` prints it, and `CHANGELOG.md` lists notable changes (`ADR-006`).
 
-`install.sh` and `update.sh` track `main` by default. To install or update a specific release, set `REPO_REF`:
+`install.sh` and `update.sh` track `main` by default, and `main` carries releases only — a plain install or update always lands on the latest release. To install a specific release, set `REPO_REF`:
 
 ```bash
 REPO_REF=v0.1.0 bash install.sh
 REPO_REF=v0.1.0 bash update.sh
 ```
 
-Pinning is the supported way to hold a known state. Before `1.0.0`, minor releases may include breaking changes; read the changelog before upgrading. The procedure for cutting and verifying a release is in the [Release Process](docs/handbook/release-process.md) chapter.
+Development happens on `dev`. Set `REPO_REF=dev` to try the unreleased state; a later default `update.sh` returns you to the latest release.
+
+Pinning is the supported way to hold a known state. Before `1.0.0`, minor releases may include breaking changes; read the changelog before upgrading. The branching model is recorded in `ADR-007`, and the procedure for cutting and verifying a release is in the [Release Process](docs/handbook/release-process.md) chapter.
 
 ### Clone (to contribute)
 
-Clone the full repository, including documentation and architecture decision records.
+Clone the full repository, including documentation and architecture decision records, then work from `dev`:
 
 ```bash
 git clone https://github.com/skorla09/perpend.git ~/.config/nvim
+cd ~/.config/nvim
+git switch dev
 ```
+
+`main` is release-only and protected. All changes start from `dev` on a short-lived `feature/`, `fix/`, or `docs/` branch and merge back into `dev` (`ADR-007`).
 
 `lazy-lock.json` is committed. Update plugins intentionally with `:Lazy update` and commit the lockfile with the related change (`ADR-005`).
 

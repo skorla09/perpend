@@ -156,10 +156,9 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 - One-time missing-server install hint on matching filetypes
 - Installation and update scripts (`install.sh`, `update.sh`)
 - Semantic versioning, a `VERSION` file, `:PerpendVersion`, and a documented release process (ADR-006, N-027)
+- A branching model that keeps `main` release-only and `dev` as the integration branch (ADR-007)
 
-Community onboarding remains.
-
-The first release is paused. Resume from `openspec/changes/first-release-plan.md`.
+`v0.1.0` was published on 2026-12-02. Community onboarding remains: a contributing guide, repository templates, and CI. The release record is `openspec/changes/first-release-plan.md`.
 
 ---
 

@@ -1,18 +1,20 @@
 # First Release Plan — v0.1.0
 
-**Status:** Paused — 2026-11-30
-
-**Resume from:** `main` at `af617ed` (PR #2 merged)
+**Status:** Complete — 2026-12-02
 
 **Scope:** Publish the first tagged Perpend release, then return `main` to development.
 
-This document is the handoff point. It records what is complete, what remains, and the exact sequence for finishing the first release.
+This document records how the first release was cut. The procedure itself lives in `docs/handbook/release-process.md`; it is not duplicated here.
 
 ---
 
-# CURRENT STATE
+# FINAL STATE
 
-Phase IV — Release & Distribution is current. The release infrastructure is merged into `main`. No tag exists yet, and `VERSION` still reads `0.1.0-dev`.
+- `v0.1.0` is an annotated tag on `89553bb`, on `main`.
+- The GitHub release was published from the tag on 2026-12-02.
+- `main` returned to development at `87cc59e`; `VERSION` reads `0.2.0-dev`.
+- `CHANGELOG.md` contains `## [0.1.0] - 2026-12-01` and an empty `## [Unreleased]` section.
+- `dev` tracks `main` and is now the integration branch (ADR-007). `main` is release-only and branch-protected in the repository settings.
 
 ## Completed in Phase IV
 
@@ -23,121 +25,24 @@ Phase IV — Release & Distribution is current. The release infrastructure is me
 - Semantic versioning and release process (ADR-006, N-027).
 - `VERSION`, `CHANGELOG.md`, and `:PerpendVersion`.
 - Two-space Lua indentation enforced by `stylua.toml`.
-
-## Verified at the pause
-
-- `bash scripts/smoke.sh` passes.
-- `stylua --check .` passes.
-- `git status` is clean on `main`.
-- Local install, pinned-tag install, and updater dry run were tested before the merge.
-
-## Remaining
-
-1. Cut and publish `v0.1.0` (this plan).
-2. Community onboarding.
-3. Optional: CI for the smoke test and StyLua check.
-
----
-
-# DECISIONS ALREADY MADE
-
-- Semantic Versioning 2.0.0; annotated `v`-prefixed tags from `main` (ADR-006).
-- `VERSION` is the source of truth; a tag must match `v$(cat VERSION)`.
-- `CHANGELOG.md` follows Keep a Changelog 1.1.0.
-- Before `1.0.0`, minor releases may contain breaking changes; the changelog must say so.
-- Releases use a manual checklist; no release automation yet.
-- Lua uses two spaces; tabs are not used.
-- The first release is `0.1.0`, not `1.0.0`, because the configuration surface is still in initial development.
-
----
-
-# NEXT STEP — CUT v0.1.0
-
-## 1. Refresh `main`
-
-```bash
-git switch main
-git pull --ff-only
-git status --short
-```
-
-The working tree must be clean.
-
-## 2. Run the final checks
-
-```bash
-bash scripts/smoke.sh
-stylua --check .
-```
-
-Do not continue if either command fails.
-
-## 3. Set the release version and changelog
-
-- Change `VERSION` to `0.1.0`.
-- In `CHANGELOG.md`, move the `Unreleased` entries under a new heading:
-  `## [0.1.0] - YYYY-MM-DD` using the actual release date.
-- Leave an empty `## [Unreleased]` section at the top.
-
-## 4. Commit and tag
-
-```bash
-VERSION=0.1.0
-git add VERSION CHANGELOG.md
-git commit -m "release: v$VERSION"
-git tag -a "v$VERSION" -m "Perpend $VERSION"
-git push origin main
-git push origin "v$VERSION"
-```
-
-Confirm the tag points at the release commit:
-
-```bash
-git show --stat "v$VERSION"
-```
-
-## 5. Publish the GitHub release
-
-Create a release from the `v0.1.0` tag and use the changelog entry as the notes.
-
-`gh` is not installed locally; use the GitHub web interface or install the CLI first.
-
-## 6. Verify the published artifact
-
-Install the tag into a temporary configuration directory:
-
-```bash
-NVIM_DIR="$(mktemp -d)/nvim" REPO_REF=v0.1.0 bash install.sh
-```
-
-Confirm that Neovim starts, `:PerpendVersion` reports `0.1.0`, and the pinned updater sees no unexpected changes:
-
-```bash
-REPO_REF=v0.1.0 bash update.sh --dry-run
-```
-
-## 7. Resume development
-
-- Change `VERSION` to the next development version, for example `0.2.0-dev`.
-- Confirm `CHANGELOG.md` has an empty `Unreleased` section.
-- Commit and push:
-
-```bash
-git add VERSION
-git commit -m "chore: begin 0.2.0 development"
-git push origin main
-```
+- Branching model separating integration (`dev`) from release (`main`) (ADR-007).
 
 ---
 
 # DEFINITION OF DONE
 
-- [ ] `v0.1.0` is an annotated tag on a commit in `main`.
-- [ ] The GitHub release for `v0.1.0` is published.
-- [ ] Installing `REPO_REF=v0.1.0` reports version `0.1.0` and passes the smoke test.
-- [ ] `REPO_REF=v0.1.0 bash update.sh --dry-run` shows no unexpected changes.
-- [ ] `main` returns to `0.2.0-dev` after the release.
-- [ ] `CHANGELOG.md` contains the `0.1.0` section and an empty `Unreleased` section.
+- [x] `v0.1.0` is an annotated tag on a commit in `main`.
+- [x] The GitHub release for `v0.1.0` is published.
+- [x] Installing `REPO_REF=v0.1.0` reports version `0.1.0` and passes the smoke test.
+- [x] `REPO_REF=v0.1.0 bash update.sh --dry-run` shows no unexpected changes.
+- [x] `main` returns to `0.2.0-dev` after the release.
+- [x] `CHANGELOG.md` contains the `0.1.0` section and an empty `Unreleased` section.
+
+---
+
+# FOLLOW-UP OBSERVED AFTER PUBLISHING
+
+The published release notes were GitHub's generated "What's Changed" text rather than the changelog entry. The release description was not edited afterward. `release-process.md` step 7 now says to paste the changelog entry and leave "Generate release notes" disabled, so the next release does not repeat this.
 
 ---
 
@@ -145,29 +50,30 @@ git push origin main
 
 The remaining Phase IV work:
 
-- Add `CONTRIBUTING.md` with setup, branch, commit, and verification guidance.
-- Add GitHub issue templates and a pull request template.
-- Add a short Contributing section to the README.
+- Add `CONTRIBUTING.md` with setup, branch (`dev`), commit, and verification guidance.
+- Add GitHub issue templates and a pull request template. Pull requests target `dev`.
+- Add a short Contributing section to the README that points at `CONTRIBUTING.md`.
 - Decide whether to adopt a code of conduct.
-- Clarify the purpose of `origin/dev`. The release process currently assumes `main` plus short-lived feature branches; a permanent `dev` branch either needs a documented role or should be removed.
 - Consider CI that runs `bash scripts/smoke.sh` and `stylua --check .`.
+- Delete the merged remote branches `BashServer` and `feature/phase-iii-user-experience`.
 
 ---
 
-# OPEN QUESTIONS FOR RESUME
+# RESOLVED QUESTIONS
 
-- Confirm `0.1.0` as the first release rather than `1.0.0`.
-- Confirm the release date used in `CHANGELOG.md`.
-- Confirm that the first release happens before community onboarding (current plan: yes).
-- Decide what `origin/dev` is for.
+- **First release `0.1.0`, not `1.0.0`** — confirmed. The configuration surface is still in initial development.
+- **Release date** — `2026-12-01` in the changelog; the GitHub release was published on `2026-12-02`.
+- **Release before community onboarding** — confirmed; the release shipped first.
+- **What `origin/dev` is for** — the integration branch for all development. `main` is release-only and advances by fast-forward promotion (ADR-007).
 
 ---
 
 # REFERENCES
 
-- `docs/handbook/release-process.md` — release checklist.
+- `docs/handbook/release-process.md` — release checklist and branching model.
 - `docs/adr/006-semantic-versioning.md` — versioning decision.
+- `docs/adr/007-branching-model.md` — `main` release-only, `dev` integration.
 - `docs/handbook/research-notes.md` N-027 — versioning research.
 - `openspec/changes/release-versioning/` — implementation record.
-- `CHANGELOG.md` — pending `Unreleased` entries.
+- `CHANGELOG.md` — release history.
 - `VERSION` — current development version.

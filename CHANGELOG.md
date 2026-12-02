@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- `main` is now release-only and development happens on `dev`; `install.sh` and `update.sh` still follow `main`, so the default install and update path always resolves to the latest release (ADR-007).
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

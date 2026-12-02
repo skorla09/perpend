@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted — branching model amended by [ADR-007](007-branching-model.md).
 
 ## Context
 

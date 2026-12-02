@@ -134,6 +134,7 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 
 ## Important Conventions
 
+- **Branching**: `main` is release-only and branch-protected; every change lands on `dev` through short-lived `feature/`/`fix/`/`docs/` branches. Releases are promoted by fast-forwarding `main` to `dev` (ADR-007)
 - **Never add mason.nvim, mason-lspconfig.nvim** — servers on `$PATH` only
 - **LSP**: Use `vim.lsp.enable()` + `vim.lsp.config()`, NOT `require("lspconfig").X.setup()`
 - **nvim-lspconfig**: Installed for its built-in `lsp/` server definitions only — server configs use native `vim.lsp.enable()` + `vim.lsp.config()`, NOT `require("lspconfig").X.setup()`. On Neovim 0.12+, the pinned revision does not define `:LspInfo`/`:LspLog`; use `:checkhealth vim.lsp` (N-025). Per-server configs in `lsp/*.lua` are consumed natively by Neovim 0.12+
@@ -152,7 +153,7 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 - **Decisions**: significant architectural decisions go in `docs/adr/`; engineering rationale in the Handbook; research findings in `handbook/research-notes.md`
 - **Node.js**: `vim.g.node_host_prog` set inline in `lua/config/lazy.lua` only when `exepath("node")` returns a path. A standalone Node.js path management utility (`lua/config/nodejs.lua`) exists but is not loaded by default — available for manual use or future integration
 - **Lockfile**: `lazy-lock.json` is committed (ADR-005). Update plugins with `:Lazy update` and commit the lockfile with the related change
-- **Releases**: semantic versioning with annotated `vX.Y.Z` tags from `main` (ADR-006). `VERSION` is the source of truth; update `CHANGELOG.md` and follow `docs/handbook/release-process.md`. `:PerpendVersion` reports the installed version
+- **Releases**: semantic versioning with annotated `vX.Y.Z` tags from `main`, published manually from the GitHub UI (ADR-006, ADR-007). `VERSION` is the source of truth; update `CHANGELOG.md` and follow `docs/handbook/release-process.md`. `:PerpendVersion` reports the installed version
 - **Lazy-loaded keymaps**: require plugin modules inside the keymap callbacks, never at file scope; lazy.nvim evaluates `keys` during spec loading (N-019)
 
 ## File Structure
@@ -176,7 +177,8 @@ Loaded by `keymaps/init.lua`: `defaults`, `diagnostics`, `language.lsp`, `ui`.
 │   │   ├── 003-treesitter-subsystem.md
 │   │   ├── 004-native-lsp-no-mason.md
 │   │   ├── 005-committed-plugin-lockfile.md
-│   │   └── 006-semantic-versioning.md
+│   │   ├── 006-semantic-versioning.md
+│   │   └── 007-branching-model.md
 │   └── handbook/
 │       ├── agent-guide.md
 │       ├── architecture.md
