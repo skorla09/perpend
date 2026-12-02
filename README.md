@@ -104,23 +104,31 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 
 Perpend does not use Mason. Install these manually:
 
-| Language   | Binary                        | Package                              |
-| ---------- | ----------------------------- | ------------------------------------ |
-| Lua        | `lua-language-server`         | platform package                     |
-| Bash       | `bash-language-server`        | `bash-language-server`               |
-| TypeScript | `vtsls`                       | `@vtsls/language-server`             |
-| HTML       | `vscode-html-language-server` | `vscode-langservers-extracted`       |
-| CSS        | `vscode-css-language-server`  | `vscode-langservers-extracted`       |
-| Vue        | `vue-language-server`         | `@vue/language-server`               |
-| Svelte     | `svelteserver`                | `svelte-language-server`             |
-| Astro      | `astro-ls`                    | `@astrojs/language-server`           |
-| MDX        | `mdx-language-server`         | `@mdx-js/language-server`            |
+| Language   | Binary                        | Package                            |
+| ---------- | ----------------------------- | ---------------------------------- |
+| Lua        | `lua-language-server`         | platform package                   |
+| Bash       | `bash-language-server`        | `bash-language-server`             |
+| TypeScript | `vtsls`                       | `@vtsls/language-server`           |
+| HTML       | `vscode-html-language-server` | `vscode-langservers-extracted`     |
+| CSS        | `vscode-css-language-server`  | `vscode-langservers-extracted`     |
+| JSON       | `vscode-json-language-server` | `vscode-langservers-extracted`     |
+| Vue        | `vue-language-server`         | `@vue/language-server`             |
+| Svelte     | `svelteserver`                | `svelte-language-server`           |
+| Astro      | `astro-ls`                    | `@astrojs/language-server`         |
+| MDX        | `mdx-language-server`         | `@mdx-js/language-server`          |
+| Markdown   | `marksman`                    | platform package or release binary |
 
-The Bash and framework servers are optional. When a matching file opens and the
-binary cannot be found (on `$PATH`, or in `node_modules/.bin` for configs that
-support project-local binaries), Perpend shows a one-time hint with the install
-command in a notification and briefly in the statusline.
+The Bash, Markdown, and framework servers are optional. When a matching file
+opens and the binary cannot be found (on `$PATH`, or in `node_modules/.bin` for
+configs that support project-local binaries), Perpend shows a one-time hint
+with the install command in a notification and briefly in the statusline.
 
+- Markdown files use `marksman`; `.mdx` files stay with `mdx_analyzer`. The
+  built-in `marksman` config claims both, so Perpend narrows it to `markdown`.
+- `html` also serves `.xhtml` buffers and `cssls` also serves `.sass`; the
+  built-in configs omit those filetypes.
+- JSON covers `json` and `jsonc`. Schema validation needs a schema catalog,
+  which Perpend does not ship.
 - Vue support needs `vtsls`; Perpend registers `@vue/typescript-plugin` when it
   can find the package locally or in the global npm root.
 - Astro needs TypeScript `<= 6.x` (workspace or global). TypeScript 7 removed

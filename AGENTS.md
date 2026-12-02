@@ -86,21 +86,23 @@ One config file per server in `lsp/` — loaded by Neovim's native LSP system on
 | ---------------- | ------ | --------------------- |
 | `lsp/lua_ls.lua` | Lua    | `lua-language-server` |
 
-The remaining servers (`bashls`, `vtsls`, `html`, `cssls`, `vue_ls`, `svelte`, `astro`, `mdx_analyzer`) use nvim-lspconfig's built-in configs. Framework keys that nvim-lspconfig already defines — the `vue` filetype for `vtsls` and `markdown.mdx` for `mdx_analyzer` — are overridden with `vim.lsp.config()` in `config/lsp.lua`. A local `lsp/<name>.lua` merges _before_ plugin runtime files, so it would lose those keys (N-024).
+The remaining servers (`bashls`, `vtsls`, `html`, `cssls`, `jsonls`, `vue_ls`, `svelte`, `astro`, `mdx_analyzer`, `marksman`) use nvim-lspconfig's built-in configs. Keys that nvim-lspconfig already defines — the `vue` filetype for `vtsls`, `xhtml` for `html`, `sass` for `cssls`, `markdown.mdx` for `mdx_analyzer`, and `markdown.mdx` for `marksman` — are overridden with `vim.lsp.config()` in `config/lsp.lua`. A local `lsp/<name>.lua` merges _before_ plugin runtime files, so it would lose those keys (N-024).
 
 Servers enabled via `config/lsp.lua` loaded by the `nvim-lspconfig` plugin (`lazy = false`):
 
-| Server         | Binary                        | Notes                                                  |
-| -------------- | ----------------------------- | ------------------------------------------------------ |
-| `lua_ls`       | `lua-language-server`         | Lua                                                    |
-| `bashls`       | `bash-language-server`        | Bash/Shell (`sh` and `bash`)                           |
-| `vtsls`        | `vtsls`                       | TypeScript/TSX and Vue (with `@vue/typescript-plugin`) |
-| `html`         | `vscode-html-language-server` | HTML                                                   |
-| `cssls`        | `vscode-css-language-server`  | CSS/SCSS/Less                                          |
-| `vue_ls`       | `vue-language-server`         | Vue SFC HTML/CSS sections                              |
-| `svelte`       | `svelteserver`                | Svelte                                                 |
-| `astro`        | `astro-ls`                    | Astro; needs TypeScript `<= 6.x`                       |
-| `mdx_analyzer` | `mdx-language-server`         | MDX (`mdx` and `markdown.mdx`)                         |
+| Server         | Binary                        | Notes                                                     |
+| -------------- | ----------------------------- | --------------------------------------------------------- |
+| `lua_ls`       | `lua-language-server`         | Lua                                                       |
+| `bashls`       | `bash-language-server`        | Bash/Shell (`sh` and `bash`)                              |
+| `vtsls`        | `vtsls`                       | TypeScript/TSX and Vue (with `@vue/typescript-plugin`)    |
+| `html`         | `vscode-html-language-server` | HTML and XHTML                                            |
+| `cssls`        | `vscode-css-language-server`  | CSS/SCSS/Less/Sass                                        |
+| `jsonls`       | `vscode-json-language-server` | JSON/JSONC; no schema catalog is bundled                  |
+| `vue_ls`       | `vue-language-server`         | Vue SFC HTML/CSS sections                                 |
+| `svelte`       | `svelteserver`                | Svelte                                                    |
+| `astro`        | `astro-ls`                    | Astro; needs TypeScript `<= 6.x`                          |
+| `mdx_analyzer` | `mdx-language-server`         | MDX (`markdown.mdx`)                                      |
+| `marksman`     | `marksman`                    | Markdown (`markdown` only; MDX belongs to `mdx_analyzer`) |
 
 The same table drives a one-time `FileType` hint that names the missing binary and its install command. The hint checks the project's `node_modules/.bin` as well as `$PATH`, and appears in a notification and briefly in the statusline.
 

@@ -23,6 +23,11 @@ local servers = {
     binary = "vscode-css-language-server",
     hint = "Install with: npm install -g vscode-langservers-extracted",
   },
+  {
+    name = "jsonls",
+    binary = "vscode-json-language-server",
+    hint = "Install with: npm install -g vscode-langservers-extracted",
+  },
   { name = "vue_ls", binary = "vue-language-server", hint = "Install with: npm install -g @vue/language-server" },
   { name = "svelte", binary = "svelteserver", hint = "Install with: npm install -g svelte-language-server" },
   { name = "astro", binary = "astro-ls", hint = "Install with: npm install -g @astrojs/language-server" },
@@ -31,6 +36,7 @@ local servers = {
     binary = "mdx-language-server",
     hint = "Install with: npm install -g @mdx-js/language-server",
   },
+  { name = "marksman", binary = "marksman", hint = "See the README for installation options." },
 }
 
 -- The Vue language server delegates TypeScript work to another client through
@@ -99,9 +105,30 @@ vim.lsp.config("vtsls", {
 })
 
 -- MDX buffers use the `markdown.mdx` filetype (see config/autocmds.lua and the
--- conform formatter map). The built-in config only lists `mdx`.
+-- conform formatter map). The built-in config only lists `mdx`, which is not a
+-- Neovim filetype: keeping it produced an `Unknown filetype` warning in
+-- `:checkhealth vim.lsp` without ever matching a buffer.
 vim.lsp.config("mdx_analyzer", {
-  filetypes = { "mdx", "markdown.mdx" },
+  filetypes = { "markdown.mdx" },
+})
+
+-- The built-in `html` and `cssls` configs stop at `html` and
+-- `css`/`scss`/`less`. `xhtml` and `sass` are real Neovim filetypes, so without
+-- these lists the servers never attach and the missing-binary hint never fires
+-- for those buffers.
+vim.lsp.config("html", {
+  filetypes = { "html", "xhtml" },
+})
+
+vim.lsp.config("cssls", {
+  filetypes = { "css", "scss", "less", "sass" },
+})
+
+-- The built-in `marksman` config also claims `markdown.mdx`, which
+-- `mdx_analyzer` already owns. Keep one server per buffer: marksman for
+-- Markdown, mdx_analyzer for MDX.
+vim.lsp.config("marksman", {
+  filetypes = { "markdown" },
 })
 
 -- nvim-lint owns shellcheck for `sh` and `zsh`. Disable bashls's built-in

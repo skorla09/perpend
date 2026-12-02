@@ -405,6 +405,25 @@ Each note identifies the relevant version, source, and date so that another engi
 
 ---
 
+## N-028: Markdown, JSON, and filetype coverage
+
+- **Technology:** `marksman`, `markdown-oxide`, `vscode-json-language-server`, Neovim filetype detection
+- **Version Investigated:** `marksman` 20260208; `markdown-oxide` 0.25.12; `nvim-lspconfig` pinned revision; Neovim 0.12.6
+- **Perpend Version:** — (post-`0.1.0` development)
+- **Source:** `nvim-lspconfig` configs for `marksman`, `jsonls`, `html`, `cssls`, and `mdx_analyzer`; Neovim 0.12 filetype detection; `:checkhealth vim.lsp`; marksman and markdown-oxide documentation
+- **Finding:**
+  - Neovim 0.12 has no `mdx` filetype. Perpend maps `.mdx` to `markdown.mdx` in `config/autocmds.lua`, so the `mdx` entry in the `mdx_analyzer` filetype list never matched a buffer; declaring it only produced `Unknown filetype 'mdx'` in `:checkhealth vim.lsp`.
+  - `markdown` is a native Neovim filetype, so `.md` already had highlighting (Treesitter) and formatting (`conform` → `prettierd`). The missing piece was a language server.
+  - `nvim-lspconfig`'s `marksman` config declares `{ "markdown", "markdown.mdx" }`. Left alone, `marksman` and `mdx_analyzer` would both attach to the same `.mdx` buffer and publish duplicate diagnostics.
+  - `marksman` is distributed as a self-contained binary for Linux, macOS, and Windows and is packaged in Arch `extra`. `markdown-oxide` is also packaged, but targets personal-knowledge workflows (backlinks, daily notes) rather than document navigation and diagnostics.
+  - `html` declares only `html`, and `cssls` declares only `css`, `scss`, and `less`. Neovim reports `xhtml` and `sass` as distinct filetypes, so those buffers received no server — and because the missing-binary hint reads `config.filetypes`, they received no hint either.
+  - `vscode-json-language-server` ships in the same npm package as the HTML and CSS servers, so enabling JSON required no additional dependency. Without a schema catalog it validates syntax and structure but not against a schema.
+- **Impact:** `config/lsp.lua` adds `marksman` and `jsonls` to the `servers` table, narrows `marksman` to `markdown`, extends `html` with `xhtml` and `cssls` with `sass`, and drops the nonexistent `mdx` filetype. The README server table and `AGENTS.md` reflect the new set.
+- **Conclusion:** A server's filetype list is part of the missing-binary contract: a buffer whose filetype is not declared never attaches, so the hint never fires. Overrides and the `servers` table have to be kept in sync, and filetype lists should be verified against what Neovim actually reports rather than assumed from the file extension.
+- **Date:** 2026-12-02
+
+---
+
 # MAINTAINING THIS CHAPTER
 
 New findings should be appended with a new `N-NNN` number following the format above. When later research corrects an earlier finding, preserve the original note, clearly mark the newer information, and record the relevant version or date. Do not let obsolete knowledge appear as current guidance (`agent-guide.md` section 3.8).
