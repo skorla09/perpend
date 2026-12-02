@@ -77,3 +77,10 @@ Separating the two roles costs one branch and one promotion step. Merging featur
 ## Review Notes
 
 Revisit if Perpend needs to support more than one release line at a time (for example, maintaining `0.x` and `1.x` in parallel), which would justify permanent release branches. Revisit the manual release workflow if release frequency or contributor count makes automation worthwhile (ADR-006).
+
+Two promotion variants were weighed and deliberately not adopted at this scale:
+
+- **Merge commits on promotion** (`git merge --no-ff dev` into `main`) would make each release visible in `main`'s first-parent history, but `main` and `dev` would diverge permanently: `dev` would no longer contain the tagged commit, and every later promotion would be a real merge with conflict potential. Revisit if promotion acquires a review gate that makes the merge commit itself worth recording.
+- **A short-lived `release/x.y.z` branch** would isolate finalization while `dev` keeps accepting merges, but it adds steps to every release whether or not that isolation is used, and once deleted it leaves no history beyond the tag. Adopt it if a release must be interrupted or held while `dev` moves, or if more than one person can merge into `dev`.
+
+Neither variant changes the durable release record: the annotated tag, the GitHub release, and `CHANGELOG.md` carry it in all three flows.
