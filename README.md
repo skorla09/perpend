@@ -129,6 +129,41 @@ command in a notification and briefly in the statusline.
   has no parser, so syntax highlighting for those formats falls back to
   Neovim's defaults.
 
+#### When a server is installed but not found
+
+Two environment problems account for almost every case:
+
+- **A version manager isolates global packages.** `nvm`, `fnm`, `mise`, and
+  `asdf` keep each Node version's global `node_modules` separate, so a server
+  installed under one version disappears from `$PATH` when another version is
+  active.
+- **The npm global prefix is not on `$PATH`.** The binary exists, but neither
+  your shell nor Neovim can see it. Neovim launched from a desktop launcher
+  instead of a terminal can hit the same problem.
+
+Diagnose with the lookups Perpend performs:
+
+```bash
+npm root -g
+command -v vtsls
+nvim --headless -c 'lua print(vim.fn.exepath("vtsls"))' -c q
+```
+
+If `npm root -g` changes when you switch Node versions, either install the
+servers under the version you edit with, or pin one prefix so a single
+installation serves every version:
+
+```bash
+npm config set prefix ~/.npm-global
+```
+
+Then put `~/.npm-global/bin` on `$PATH`. Vue has an extra condition:
+`npm root -g` must resolve to the directory containing the
+`@vue/language-server` package. Toolchains that install packages outside npm's
+global root still place the server binary on `$PATH`, leaving the TypeScript
+plugin unresolvable — Volta behaves this way. Vue templates keep working; Vue
+TypeScript support silently does not.
+
 ### Formatters and linters (optional)
 
 `stylua`, `prettierd`/`prettier`, `eslint_d`, and `shellcheck`. Perpend skips a missing formatter or linter without crashing.
