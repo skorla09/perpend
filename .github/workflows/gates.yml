@@ -1,0 +1,29 @@
+name: gates
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: v0.12.6
+
+      - name: Install StyLua
+        run: cargo install stylua --locked
+
+      - name: Run gates
+        run: bash harness/gates/pre-commit.sh --all
+
+      - name: Gate self-test
+        run: bash harness/gates/selftest.sh
