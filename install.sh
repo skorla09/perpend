@@ -12,7 +12,9 @@ CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 NVIM_DIR="${NVIM_DIR:-$CONFIG_HOME/$APP_NAME}"
 DATA_DIR="$DATA_HOME/$APP_NAME"
+SOURCE_DIR="${SOURCE_DIR:-}"
 TEMP_DIR=""
+DRY_RUN=0
 
 say() {
     printf '%s\n' "$*"
@@ -38,19 +40,53 @@ usage() {
 Perpend installer
 
 Usage:
-  bash install.sh [--help]
+  bash install.sh [options]
+
+Options:
+  --source DIR       Install from a local Perpend checkout instead of cloning
+  --dry-run          Show what would be installed, without changing the install directory
+  --help             Show this help
 
 Environment:
   NVIM_APPNAME       Neovim app name (default: nvim)
   NVIM_DIR           Install directory (default: $XDG_CONFIG_HOME/nvim)
   REPO_URL           Git repository to clone
   REPO_REF           Git branch or tag to install (default: main)
+  SOURCE_DIR         Same as --source
   SKIP_BACKUP=1      Remove an existing config without backing it up
   SKIP_NVIM_CHECK=1  Skip the Neovim presence and version check
 
 Perpend supports Linux, macOS, and WSL. Native Windows is not supported by
 this bash installer.
 EOF
+}
+
+parse_args() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --source)
+                [[ $# -ge 2 ]] || die "--source requires a directory"
+                SOURCE_DIR="$2"
+                shift 2
+                ;;
+            --source=*)
+                SOURCE_DIR="${1#*=}"
+                shift
+                ;;
+            --dry-run)
+                DRY_RUN=1
+                shift
+                ;;
+            --help|-h)
+                usage
+                exit 0
+                ;;
+            *)
+                usage >&2
+                exit 1
+                ;;
+        esac
+    done
 }
 
 check_optional_command() {
@@ -175,13 +211,101 @@ check_optional_dependencies() {
     fi
 }
 
-if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
-    usage
-    exit 0
-elif [[ $# -gt 0 ]]; then
-    usage >&2
-    exit 1
-fi
+resolve_source() {
+    if [[ -n "$SOURCE_DIR" ]]; then
+        [[ -d "$SOURCE_DIR" ]] || die "source directory does not exist: $SOURCE_DIR"
+        SOURCE_DIR="$(cd "$SOURCE_DIR" && pwd)"
+        say "Using local checkout: $SOURCE_DIR"
+        return
+    fi
+
+    check_git
+
+    say "Cloning Perpend ($REPO_REF)..."
+    TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/perpend.XXXXXX")"
+    if ! git clone --depth 1 --branch "$REPO_REF" "$REPO_URL" "$TEMP_DIR/perpend"; then
+        die "failed to clone $REPO_URL ($REPO_REF)"
+    fi
+    SOURCE_DIR="$TEMP_DIR/perpend"
+}
+
+validate_source() {
+    local file
+
+    for file in init.lua lua lsp VERSION; do
+        if [[ ! -e "$SOURCE_DIR/$file" ]]; then
+            die "source is missing expected file: $file"
+        fi
+    done
+}
+
+next_backup_path() {
+    local path
+    path="${NVIM_DIR}.bak.$(date +%Y%m%d-%H%M%S)"
+    while [[ -e "$path" || -L "$path" ]]; do
+        path="${path}.1"
+    done
+    printf '%s\n' "$path"
+}
+
+report_plan() {
+    say "Dry run: the install directory will not be changed."
+    say ""
+    say "Version:   $(head -n 1 "$SOURCE_DIR/VERSION")"
+    say "Target:    $NVIM_DIR"
+    say ""
+
+    if [[ -e "$NVIM_DIR" || -L "$NVIM_DIR" ]]; then
+        if [[ "${SKIP_BACKUP:-0}" == "1" ]]; then
+            say "Existing config would be removed (SKIP_BACKUP=1)."
+        else
+            say "Existing config would be backed up to: $(next_backup_path)"
+        fi
+    else
+        say "No existing config; a fresh install would be created."
+    fi
+
+    say ""
+    say "Would install: init.lua lua/ lsp/ VERSION lazy-lock.json"
+}
+
+install_config() {
+    if [[ -e "$NVIM_DIR" || -L "$NVIM_DIR" ]]; then
+        if [[ "${SKIP_BACKUP:-0}" == "1" ]]; then
+            say "Removing existing config (SKIP_BACKUP=1): $NVIM_DIR"
+            rm -rf "$NVIM_DIR"
+        else
+            local backup
+            backup="$(next_backup_path)"
+            say "Backing up existing config to: $backup"
+            mv "$NVIM_DIR" "$backup"
+        fi
+    fi
+
+    say "Installing to $NVIM_DIR..."
+    mkdir -p "$NVIM_DIR"
+    mkdir -p "$DATA_DIR/undo"
+
+    cp "$SOURCE_DIR/init.lua" "$NVIM_DIR/"
+    cp -R "$SOURCE_DIR/lua" "$NVIM_DIR/"
+    cp -R "$SOURCE_DIR/lsp" "$NVIM_DIR/"
+    cp "$SOURCE_DIR/VERSION" "$NVIM_DIR/"
+
+    if [[ -f "$SOURCE_DIR/lazy-lock.json" ]]; then
+        cp "$SOURCE_DIR/lazy-lock.json" "$NVIM_DIR/"
+    else
+        warn "lazy-lock.json was not found; plugins will resolve to their latest allowed versions"
+    fi
+
+    local file
+    for file in init.lua lua lsp VERSION; do
+        if [[ ! -e "$NVIM_DIR/$file" ]]; then
+            die "$file was not installed correctly"
+        fi
+    done
+}
+
+parse_args "$@"
 
 if [[ -z "$NVIM_DIR" || "$NVIM_DIR" == "/" || "$NVIM_DIR" == "$HOME" ]]; then
     die "refusing to install to '$NVIM_DIR'"
@@ -194,62 +318,25 @@ if [[ -L "$NVIM_DIR" ]]; then
 fi
 
 trap cleanup EXIT
+# shellcheck disable=SC2154  # `code` is assigned inside the trap
 trap 'code=$?; printf "Error: command failed on line %s (exit %s)\n" "$LINENO" "$code" >&2; exit "$code"' ERR
 
 say "Perpend installer"
 say ""
 
 check_platform
-check_git
 check_neovim
 check_optional_dependencies
 
-say "Cloning Perpend..."
-TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/perpend.XXXXXX")"
-if ! git clone --depth 1 --branch "$REPO_REF" "$REPO_URL" "$TEMP_DIR/perpend"; then
-    die "failed to clone $REPO_URL ($REPO_REF)"
+resolve_source
+validate_source
+
+if [[ "$DRY_RUN" == "1" ]]; then
+    report_plan
+    exit 0
 fi
 
-for file in init.lua lua lsp VERSION; do
-    if [[ ! -e "$TEMP_DIR/perpend/$file" ]]; then
-        die "clone is missing expected file: $file"
-    fi
-done
-
-if [[ -e "$NVIM_DIR" || -L "$NVIM_DIR" ]]; then
-    if [[ "${SKIP_BACKUP:-0}" == "1" ]]; then
-        say "Removing existing config (SKIP_BACKUP=1): $NVIM_DIR"
-        rm -rf "$NVIM_DIR"
-    else
-        BACKUP="${NVIM_DIR}.bak.$(date +%Y%m%d-%H%M%S)"
-        while [[ -e "$BACKUP" || -L "$BACKUP" ]]; do
-            BACKUP="${BACKUP}.1"
-        done
-        say "Backing up existing config to: $BACKUP"
-        mv "$NVIM_DIR" "$BACKUP"
-    fi
-fi
-
-say "Installing to $NVIM_DIR..."
-mkdir -p "$NVIM_DIR"
-mkdir -p "$DATA_DIR/undo"
-
-cp "$TEMP_DIR/perpend/init.lua" "$NVIM_DIR/"
-cp -R "$TEMP_DIR/perpend/lua" "$NVIM_DIR/"
-cp -R "$TEMP_DIR/perpend/lsp" "$NVIM_DIR/"
-cp "$TEMP_DIR/perpend/VERSION" "$NVIM_DIR/"
-
-if [[ -f "$TEMP_DIR/perpend/lazy-lock.json" ]]; then
-    cp "$TEMP_DIR/perpend/lazy-lock.json" "$NVIM_DIR/"
-else
-    warn "lazy-lock.json was not found; plugins will resolve to their latest allowed versions"
-fi
-
-for file in init.lua lua lsp VERSION; do
-    if [[ ! -e "$NVIM_DIR/$file" ]]; then
-        die "$file was not installed correctly"
-    fi
-done
+install_config
 
 PERPEND_VERSION="$(cat "$NVIM_DIR/VERSION")"
 

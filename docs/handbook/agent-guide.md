@@ -684,3 +684,37 @@ Before completing significant work, ask:
 
 If the answer is yes, the work is aligned with Perpend.
 If the answer is uncertain, investigate before declaring the work complete.
+
+---
+
+# 22. REVIEW WORKFLOW
+
+Review is a separate pass from implementation. The repository provides a
+read-only reviewer agent as `/review-pr`; it reports findings with a rule, a
+location, a fix, and a verification command.
+
+## What the reviewer checks
+
+- The deterministic checks CI runs: formatting, ShellCheck, conventions, the
+  journal, and the smoke test.
+- The behavioral contract: keymaps, LSP, plugin loading, treesitter, the
+  installer, versioning, and documentation.
+- The diff against `AGENTS.md` and the relevant ADRs.
+
+## What the reviewer does not do
+
+- Edit, commit, tag, push, or comment on GitHub.
+- Run the installer or updater; CI covers that round trip.
+- Invent rules or propose unrelated refactors.
+
+## The journal
+
+Findings that are not cosmetic are recorded in `docs/journal/`, one file per
+pull request, using `docs/journal/TEMPLATE.md`. An entry names the rule, the
+finding, the fix, the location, and the command that proves it. CI validates
+the entry's shape with `scripts/check-journal.sh`; the journal is a record, not
+a gate.
+
+A finding that changes a lasting decision becomes an ADR, linked from the
+journal entry. A rejected finding stays in the journal with `Status: rejected`
+and the reason.

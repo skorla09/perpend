@@ -30,6 +30,9 @@ runtime subsystem, dependency, architecture, release). Full rules: `harness/proc
 8. **Commit and integrate** — conventional message; body explains the failure mode and why;
    feature → `dev`; `main` is release-only (ADR-007).
 
+Run `/review-pr` for non-trivial changes. Non-cosmetic findings are recorded in `docs/journal/`,
+one file per pull request, using `docs/journal/TEMPLATE.md`.
+
 ## Non-negotiables
 
 - Never commit directly to `main`.
@@ -48,8 +51,11 @@ runtime subsystem, dependency, architecture, release). Full rules: `harness/proc
 | `harness/exemplars/` | annotated examples of the standard |
 | `docs/adr/` | architectural decisions |
 | `docs/handbook/` | philosophy, principles, roadmap, research notes, release process |
+| `docs/journal/` | review findings and their fixes, one file per pull request |
+| `.opencode/` | read-only reviewer agent and `/review-pr` command |
+| `.github/` | CI workflows and the setup action |
 | `openspec/changes/` | active change sets (proposal, design, tasks) |
-| `scripts/smoke.sh` | startup and behavior smoke test |
+| `scripts/` | smoke, release verification, convention and journal checks |
 
 ## Project facts
 

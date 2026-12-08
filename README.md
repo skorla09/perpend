@@ -203,7 +203,7 @@ Or clone and run manually:
 ```bash
 git clone https://github.com/skorla09/perpend.git
 cd perpend
-bash install.sh
+bash install.sh --source .
 ```
 
 The installer:
@@ -211,6 +211,8 @@ The installer:
 - refuses to run without Neovim 0.12+ (set `SKIP_NVIM_CHECK=1` to bypass the check),
 - respects `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, and `NVIM_APPNAME`,
 - installs to `$XDG_CONFIG_HOME/nvim` by default,
+- installs from the current checkout with `--source DIR`,
+- supports `--dry-run` to preview an install without changing the install directory,
 - backs up an existing config directory or file to `<path>.bak.<timestamp>`,
 - refuses to install when the config directory is a symlink (development setup),
 - copies `lazy-lock.json` so plugin versions match the repository,
@@ -240,7 +242,7 @@ The updater:
 - backs up the existing config to `<path>.bak.<timestamp>`,
 - replaces `init.lua`, `lua/`, `lsp/`, `lazy-lock.json`, and `VERSION`,
 - leaves other files in the config directory untouched,
-- supports `--dry-run` to preview changes before writing anything.
+- supports `--dry-run` to preview changes without changing the install directory.
 
 If you cloned the repository directly to `~/.config/nvim`, update it with `git pull` instead.
 
@@ -402,11 +404,17 @@ perpend/
 │   └── plugins/             # Plugin declarations and lifecycle
 ├── docs/
 │   ├── adr/                 # Architecture Decision Records
-│   └── handbook/            # Engineering companion
+│   ├── handbook/            # Engineering companion
+│   └── journal/             # Review findings and fixes
 ├── openspec/                # Spec-driven change records
+├── .opencode/               # Reviewer agent and /review-pr command
+├── .github/                 # CI workflow and toolchain action
 └── scripts/
+    ├── check-conventions.sh # Mechanical project-rule checks
+    ├── check-journal.sh     # Validates docs/journal entries
     ├── install-hooks.sh     # Point git at .githooks
-    └── smoke.sh             # Startup smoke test
+    ├── smoke.sh             # Startup smoke test
+    └── verify-release.sh    # Release metadata and tag consistency check
 ```
 
 ---

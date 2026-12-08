@@ -45,7 +45,7 @@ Usage:
 
 Options:
   --source DIR       Update from a local Perpend checkout instead of cloning
-  --dry-run          Show the files that would change, without writing anything
+  --dry-run          Show the files that would change, without changing the install directory
   --no-backup        Do not back up the existing configuration (dangerous)
   --force            Update even when the target is not a Perpend installation
   --help             Show this help
@@ -251,6 +251,7 @@ if [[ -z "$NVIM_DIR" || "$NVIM_DIR" == "/" || "$NVIM_DIR" == "$HOME" ]]; then
 fi
 
 trap cleanup EXIT
+# shellcheck disable=SC2154  # `code` is assigned inside the trap
 trap 'code=$?; printf "Error: command failed on line %s (exit %s)\n" "$LINENO" "$code" >&2; exit "$code"' ERR
 
 parse_args "$@"
@@ -264,7 +265,7 @@ validate_source
 
 if [[ "$DRY_RUN" == "1" ]]; then
     say ""
-    say "Dry run: no files will be written."
+    say "Dry run: the install directory will not be changed."
     say ""
     report_changes
     exit 0

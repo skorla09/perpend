@@ -11,12 +11,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Markdown language server (`marksman`) for `markdown` buffers; `.mdx` stays with `mdx_analyzer`.
 - JSON and JSONC language server (`vscode-json-language-server`).
 - Agent harness: a Perpend process document in `harness/process.md`, annotated exemplars in `harness/exemplars/`, and commit gates for branch, change-set structure, spec presence, docs coupling, commit format, formatting, and smoke (ADR-008).
-- `scripts/install-hooks.sh` wires the gates into `.githooks/`; the `gates` CI workflow runs the same checks and the gate self-test, restores pinned plugins before the smoke gate, and `ci.sh` re-checks each commit in the range for message, spec, and docs coupling.
+- `scripts/install-hooks.sh` wires the gates into `.githooks/`.
+- CI (`.github/workflows/ci.yml`) runs formatting, ShellCheck, convention checks, the journal check, the harness gates and commit-range check, the smoke test, and an installer round trip on every push to `dev`/`main` and every pull request; it restores the pinned plugins before the smoke gate.
+- `scripts/verify-release.sh` checks that `VERSION`, `CHANGELOG.md`, `lazy-lock.json`, and the release tag agree.
+- `scripts/verify-release.sh --consistency` checks the invariants that hold on every commit, so CI can run it without requiring a release version.
+- `scripts/check-conventions.sh` enforces the mechanical rules from `AGENTS.md` and the ADRs: no Mason, the native LSP API, `vim.keymap.set`, no hardcoded shell path, and a committed lockfile.
+- `.opencode/agents/reviewer.md` and `/review-pr` provide a read-only reviewer that checks a change against the project rules and reports findings with a fix and a verification command.
+- `docs/journal/` records review findings and how they were resolved, one file per pull request; `scripts/check-journal.sh` validates entry shape in CI.
+- `install.sh` accepts `--source DIR` to install from a local checkout and `--dry-run` to preview an install without changing the install directory.
 
 ### Changed
 
 - `main` is now release-only and development happens on `dev`; `install.sh` and `update.sh` still follow `main`, so the default install and update path always resolves to the latest release (ADR-007).
 - `AGENTS.md` is now a short spine that points at `harness/process.md` instead of duplicating the operational doctrine.
+- The release checklist verifies the finalized `dev` state, fast-forwards `main`, and pushes the branch and tag atomically.
 
 ### Fixed
 

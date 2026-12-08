@@ -74,6 +74,8 @@ Each chapter builds upon the previous one.
 
 Together they tell the story of how Perpend is engineered.
 
+The review journal lives beside the handbook in `docs/journal/`. It records review findings and their fixes, one file per pull request, and is described in section 22 of the Agent Guide.
+
 ---
 
 # A LIVING HANDBOOK

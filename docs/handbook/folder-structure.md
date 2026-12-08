@@ -48,11 +48,16 @@ The directories mirror the separation:
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `AGENTS.md` — the always-loaded agent spine: read order, protocol summary, non-negotiables, path map.
 - `harness/` — the agent harness: process document, exemplars, and executable gates (ADR-008).
-- `docs/` — the Handbook and Architecture Decision Records.
+- `docs/` — the Handbook, the Architecture Decision Records, and the review journal.
+- `.opencode/` — the read-only reviewer agent and the `/review-pr` command.
+- `.github/` — the CI workflow and the composite action that installs the pinned Neovim and tree-sitter toolchain.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
 - `.githooks/` — `pre-commit` and `commit-msg` wrappers installed via `scripts/install-hooks.sh`.
+- `scripts/check-conventions.sh` — mechanical checks for the rules in `AGENTS.md` and the ADRs (no Mason, native LSP API, `vim.keymap.set`, no hardcoded shell path, committed lockfile).
+- `scripts/check-journal.sh` — validates the shape of `docs/journal` entries.
 - `scripts/smoke.sh` — headless startup test with dashboard, notifier, configured-shell, and version assertions.
+- `scripts/verify-release.sh` — checks that `VERSION`, `CHANGELOG.md`, `lazy-lock.json`, and the release tag agree; it never commits, tags, or pushes.
 - Root-level scratch files (`*.tsx`, `*.js`, `*.py`, etc.) are not part of the configuration and are ignored only at the repository root.
 
 ---
@@ -150,6 +155,7 @@ Preserved knowledge.
 
 - `docs/handbook/` — the Perpend Handbook (philosophy, vision, principles, architecture, roadmap, style guide, folder structure, plugin guidelines, milestones, release process, research notes, integration patterns, agent guide).
 - `docs/adr/` — Architecture Decision Records (`NNN-topic.md`).
+- `docs/journal/` — review findings and their fixes, one file per pull request, validated by `scripts/check-journal.sh`.
 
 ---
 
@@ -164,6 +170,7 @@ Preserved knowledge.
 - A significant decision? → an ADR, and update `harness/process.md` if the facts change.
 - A change to the engineering process? → `harness/process.md`, then the matching gate in `harness/gates/`.
 - A new check on commits? → `harness/gates/`, wired through `.githooks/` and the CI workflow.
+- A review finding? → `docs/journal/<date>-<topic>.md` from `docs/journal/TEMPLATE.md`; `/review-pr` runs the read-only reviewer agent.
 - A new release? → follow `docs/handbook/release-process.md` and update `VERSION` and `CHANGELOG.md`.
 - Significant findings from research? → `docs/handbook/research-notes.md`.
 
