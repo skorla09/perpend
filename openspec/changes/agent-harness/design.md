@@ -64,3 +64,6 @@ Bash, no dependency. Checks required headings and section presence, not prose qu
 2. `pre-commit.sh --all` passes on `dev`.
 3. `bash scripts/smoke.sh` passes untouched.
 4. The validator runs against every existing change set and reports only genuine gaps.
+5. CI points Neovim at the checkout, restores pinned plugins from `lazy-lock.json`, then runs the
+   gates. The plugin and parser cache is keyed by the lockfile and the treesitter list, so the smoke
+   gate runs against the same configuration a user installs.

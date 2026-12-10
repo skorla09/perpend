@@ -13,6 +13,8 @@
 - [x] 1.6 Add the CI workflow that runs `pre-commit.sh --all` and the gate self-test.
 - [x] 1.7 Add `ci.sh` so CI checks every commit in the range for message format, spec presence,
       and docs coupling; the staged gates alone cannot see a checkout.
+- [x] 1.8 Point CI at the checkout and restore pinned plugins before the smoke gate; cache plugins
+      and parsers by lockfile so the clean runner matches an installed configuration.
 
 ## 2. Verification
 
