@@ -26,6 +26,8 @@ Before `1.0.0`, Perpend is in initial development. Minor releases may contain br
 
 The version on `dev` carries a `-dev` suffix, such as `0.2.0-dev`. The suffix marks development state rather than a release. `main` never carries the suffix: the release step removes it, and `dev` returns to the next development version after the release is published.
 
+`scripts/verify-release.sh` checks that `VERSION`, `CHANGELOG.md`, `lazy-lock.json`, and the tag agree. It has three modes: `--consistency` for CI, `--pre-tag` on `dev` before promotion, and the default full check on `main` after tagging. It automates the checks only: creating the commit and the tag stays a deliberate manual step.
+
 ---
 
 # BRANCHING MODEL
@@ -103,6 +105,14 @@ Update `VERSION` and `CHANGELOG.md`:
 - move `Unreleased` entries under a new `## [X.Y.Z] - YYYY-MM-DD` heading,
 - leave an empty `## [Unreleased]` section at the top for the next release.
 
+Verify the finalized metadata before committing it:
+
+```bash
+bash scripts/verify-release.sh --pre-tag
+```
+
+This checks that `VERSION` is a release version, that `CHANGELOG.md` has exactly one dated heading for it with an empty `Unreleased` section, and that `lazy-lock.json` is valid with every plugin pinned to a commit.
+
 ```bash
 git add VERSION CHANGELOG.md
 git commit -m "release: v$(cat VERSION)"
@@ -123,25 +133,26 @@ The fast-forward records that the released state is exactly the tested `dev` sta
 
 ```bash
 git tag -a "v$(cat VERSION)" -m "Perpend $(cat VERSION)"
-git push origin main
-git push origin "v$(cat VERSION)"
+bash scripts/verify-release.sh
+git push --atomic origin main "v$(cat VERSION)"
 ```
+
+The full check requires the tag to be annotated, to point at `HEAD`, and to contain the same `VERSION`, and it requires the working tree to be clean. `--atomic` publishes the branch and the tag together or not at all, so the tag can never land without the release commit, or the other way around.
 
 ## 6. Verify the tagged installation
 
-Install the tag into a temporary config directory:
+Install the tag into a temporary config and data directory:
 
 ```bash
-NVIM_DIR="$(mktemp -d)/nvim" REPO_REF="v$(cat VERSION)" bash install.sh
-```
-
-Confirm that Neovim starts, `:PerpendVersion` reports the tagged version, and the update path sees no unexpected changes:
-
-```bash
+TMP_ROOT="$(mktemp -d)"
+export XDG_CONFIG_HOME="$TMP_ROOT" XDG_DATA_HOME="$TMP_ROOT/data"
+NVIM_DIR="$TMP_ROOT/nvim" REPO_REF="v$(cat VERSION)" bash install.sh
+nvim --headless \
+  "+lua assert(require('config.version').get() == '$(cat VERSION)', 'version mismatch')" +qa
 REPO_REF="v$(cat VERSION)" bash update.sh --dry-run
 ```
 
-Delete the temporary directory afterward.
+Confirm that Neovim starts, `:PerpendVersion` reports the tagged version, and the update path reports `Already up to date.`. Scoping both `XDG_CONFIG_HOME` and `XDG_DATA_HOME` keeps the installer's undo directory and the boot's plugins and parsers under `$TMP_ROOT`, not in your real `~/.local/share/nvim`. Delete `$TMP_ROOT` afterward.
 
 ## 7. Publish the release
 
@@ -211,3 +222,17 @@ Documentation, scripts, and ADRs remain in the repository but are not copied int
 The tag pins the configuration; `lazy-lock.json` pins the plugins. Together they make an installation reproducible (ADR-005, ADR-006).
 
 A plugin update belongs in a release. It is a visible dependency change, not an invisible side effect of launching Neovim.
+
+---
+
+# CONTINUOUS INTEGRATION
+
+`.github/workflows/ci.yml` runs on every push to `dev` and `main` and every pull request:
+
+- **Lint and conventions** — `stylua --check`, ShellCheck, `scripts/check-conventions.sh`, and `scripts/check-journal.sh`.
+- **Smoke test** — installs the pinned Neovim and tree-sitter versions, restores plugins from `lazy-lock.json`, and runs `scripts/smoke.sh`.
+- **Installer** — installs the working tree into a temporary config directory, boots it headlessly with the restored plugin cache, and dry-runs the updater.
+
+CI runs `scripts/verify-release.sh --consistency`, which checks the invariants that must hold on every commit: a valid `VERSION` (a `-dev` suffix is allowed), a `CHANGELOG.md` with an `Unreleased` section, and a lockfile whose entries are pinned. It does not require a release version or a tag; those checks run in the release checklist above.
+
+CI is a safety net, not the release authority. A green run does not replace the manual verification steps.

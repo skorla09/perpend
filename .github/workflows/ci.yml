@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NVIM_VERSION: v0.12.6
+  STYLUA_VERSION: v2.6.0
+  SHELLCHECK_VERSION: v0.12.0
+  TREE_SITTER_VERSION: 0.26.13
+
+jobs:
+  lint:
+    name: Lint and conventions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install StyLua
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/stylua.zip" \
+            "https://github.com/JohnnyMorganz/StyLua/releases/download/${STYLUA_VERSION}/stylua-linux-x86_64.zip"
+          unzip -q "$RUNNER_TEMP/stylua.zip" -d "$RUNNER_TEMP/stylua"
+          echo "$RUNNER_TEMP/stylua" >> "$GITHUB_PATH"
+
+      - name: Check Lua formatting
+        run: stylua --check .
+
+      - name: Install ShellCheck
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/shellcheck.tar.xz" \
+            "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}" >> "$GITHUB_PATH"
+
+      - name: Run ShellCheck
+        run: |
+          shellcheck install.sh update.sh scripts/*.sh
+          shellcheck -x -e SC1091 harness/gates/*.sh harness/gates/*/*.sh
+
+      - name: Check project conventions
+        run: bash scripts/check-conventions.sh
+
+      - name: Check journal entries
+        run: bash scripts/check-journal.sh
+
+  harness:
+    name: Harness gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install StyLua
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/stylua.zip" \
+            "https://github.com/JohnnyMorganz/StyLua/releases/download/${STYLUA_VERSION}/stylua-linux-x86_64.zip"
+          unzip -q "$RUNNER_TEMP/stylua.zip" -d "$RUNNER_TEMP/stylua"
+          echo "$RUNNER_TEMP/stylua" >> "$GITHUB_PATH"
+
+      - name: Run gates
+        run: SKIP_SMOKE=1 bash harness/gates/pre-commit.sh --all
+
+      - name: Check commits in range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash harness/gates/ci.sh "$BASE_SHA"
+
+      - name: Gate self-test
+        run: bash harness/gates/selftest.sh
+
+  smoke:
+    name: Smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-toolchain
+        with:
+          neovim-version: ${{ env.NVIM_VERSION }}
+          tree-sitter-version: ${{ env.TREE_SITTER_VERSION }}
+
+      - name: Verify version, changelog, and lockfile
+        run: bash scripts/verify-release.sh --consistency
+
+      - name: Cache plugins and parsers
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/nvim/lazy
+            ~/.local/share/nvim/site
+          key: nvim-${{ runner.os }}-${{ hashFiles('lazy-lock.json', 'lua/config/treesitter.lua') }}
+          restore-keys: |
+            nvim-${{ runner.os }}-
+
+      - name: Point Neovim at the checkout
+        run: |
+          mkdir -p "$HOME/.config"
+          ln -sfn "$GITHUB_WORKSPACE" "$HOME/.config/nvim"
+
+      - name: Restore pinned plugins
+        run: |
+          nvim --headless -c "Lazy! restore" -c "qa"
+          # lazy.nvim rewrites its own lock entry when the bootstrap clone is
+          # newer than the lockfile. Keep the checkout clean; the manager is
+          # not part of the smoke test.
+          git checkout -- lazy-lock.json
+
+      - name: Run the smoke test
+        run: bash scripts/smoke.sh
+
+  install:
+    name: Installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-toolchain
+        with:
+          neovim-version: ${{ env.NVIM_VERSION }}
+          tree-sitter-version: ${{ env.TREE_SITTER_VERSION }}
+
+      - name: Cache plugins and parsers
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/nvim/lazy
+            ~/.local/share/nvim/site
+          key: nvim-${{ runner.os }}-${{ hashFiles('lazy-lock.json', 'lua/config/treesitter.lua') }}
+          restore-keys: |
+            nvim-${{ runner.os }}-
+
+      - name: Install into a temporary config directory
+        run: |
+          TMP_ROOT="$(mktemp -d)"
+          NVIM_DIR="$TMP_ROOT/nvim" bash install.sh --source .
+          # Only XDG_CONFIG_HOME is redirected: the default data directory is
+          # intentional here so the restored plugin cache is reused. The runner
+          # is ephemeral, so isolation is not needed.
+          XDG_CONFIG_HOME="$TMP_ROOT" nvim --headless \
+            "+lua assert(require('config.version').get() == '$(cat VERSION)', 'version mismatch')" +qa
+          NVIM_DIR="$TMP_ROOT/nvim" bash update.sh --source . --dry-run

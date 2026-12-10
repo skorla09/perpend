@@ -1,0 +1,27 @@
+name: Setup toolchain
+
+description: Install the pinned Neovim build and tree-sitter CLI used by CI
+
+inputs:
+  neovim-version:
+    description: Neovim release tag (for example v0.12.6)
+    required: true
+  tree-sitter-version:
+    description: tree-sitter-cli npm version (for example 0.26.13)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Neovim
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/neovim"
+        curl -fsSL -o "$RUNNER_TEMP/neovim.tar.gz" \
+          "https://github.com/neovim/neovim/releases/download/${{ inputs.neovim-version }}/nvim-linux-x86_64.tar.gz"
+        tar -xzf "$RUNNER_TEMP/neovim.tar.gz" -C "$RUNNER_TEMP/neovim" --strip-components=1
+        echo "$RUNNER_TEMP/neovim/bin" >> "$GITHUB_PATH"
+
+    - name: Install tree-sitter CLI
+      shell: bash
+      run: npm install --global "tree-sitter-cli@${{ inputs.tree-sitter-version }}"

@@ -125,6 +125,11 @@ human still owns.
 4. What did the author change their mind about, and is that recorded?
 5. Could the next reader explain this without asking?
 
+The mechanical gates live in `harness/gates/`. Judgment review runs through `/review-pr`
+(`.opencode/agents/reviewer.md`): it is read-only and report-only. Non-cosmetic findings are recorded
+in `docs/journal/`, one file per pull request, using `docs/journal/TEMPLATE.md`;
+`scripts/check-journal.sh` validates their shape in CI. The journal is a record, not a gate.
+
 ---
 
 # PROJECT FACTS
@@ -312,6 +317,10 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
   `docs/handbook/release-process.md`. `:PerpendVersion` reports the installed version
 - **Lazy-loaded keymaps**: require plugin modules inside the keymap callbacks, never at file scope;
   lazy.nvim evaluates `keys` during spec loading (N-019)
+- **Review**: `/review-pr` runs the read-only reviewer agent (`.opencode/agents/reviewer.md`).
+  Non-cosmetic findings are recorded in `docs/journal/`, one file per pull request, using
+  `docs/journal/TEMPLATE.md`; `scripts/check-journal.sh` validates their shape in CI. The journal is
+  a record, not a gate
 
 ## File Structure
 
@@ -333,12 +342,21 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
 │   └── gates/               # enforced checks
 ├── docs/
 │   ├── adr/
-│   └── handbook/
+│   ├── handbook/
+│   └── journal/             # review findings, one file per PR
+├── .opencode/               # reviewer agent and /review-pr command
+├── .github/
+│   ├── actions/setup-toolchain/
+│   └── workflows/ci.yml
 ├── openspec/
 │   ├── config.yaml
 │   └── changes/
 ├── scripts/
-│   └── smoke.sh
+│   ├── check-conventions.sh
+│   ├── check-journal.sh
+│   ├── install-hooks.sh
+│   ├── smoke.sh
+│   └── verify-release.sh
 ├── lsp/
 │   └── lua_ls.lua
 ├── lua/
