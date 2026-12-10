@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10
+
+### Fixed
+
+- CI validates the commit range from the commit that introduced the harness gates, so promoting `dev` to `main` no longer fails on commits that predate them.
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
