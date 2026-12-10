@@ -42,9 +42,9 @@ The guide links to the process document for depth; it does not duplicate the eig
 
 ### Code of conduct
 
-Adopt Contributor Covenant 2.1 verbatim, with the maintainer's public commit address as the
-enforcement contact. A community guide without a reporting path is decoration; the contact makes the
-document actionable.
+Deferred. Perpend has no community to govern yet, and a code without an active reporting process is
+a promise the project cannot keep. The deferral and the condition to revisit are recorded here; the
+guide does not link a code of conduct.
 
 ### README and roadmap
 
@@ -65,8 +65,9 @@ record already calls for deleting them.
   guide summarizes and links to `harness/process.md`.
 - **Use one issue template for everything.** Rejected: bug reports need environment and reproduction
   fields; feature requests need a problem statement and a minimalism check. The forms differ.
-- **Skip the code of conduct.** Rejected: a public project needs an explicit standard and a reporting
-  path. Deferring is recorded as an option, not the decision.
+- **Adopt Contributor Covenant 2.1 now.** Deferred: there is no community to govern yet, and an
+  enforcement contact adds a commitment before there is a need. Revisit when the project has regular
+  contributors.
 - **Add a CLA or governance document.** Rejected: premature for a single-maintainer project in
   initial development; it adds friction without a decision it protects.
 
@@ -76,8 +77,8 @@ record already calls for deleting them.
   already run, and the reviewer checks documentation against behavior. A future gate could compare
   the commands, but that is not worth building now.
 - **The templates over-specify.** Mitigation: keep the fields short and allow free-form issues.
-- **The code of conduct contact draws unwanted mail.** Mitigation: use the address already published
-  in Git history; change it to a dedicated alias if volume becomes a problem.
+- **Onboarding looks incomplete without a code of conduct.** Mitigation: the change set records the
+  deferral and the condition to revisit, so the absence is a decision rather than an oversight.
 - **Onboarding is mistaken for phase completion.** Mitigation: the roadmap notes that phase closure is
   a separate sign-off.
 

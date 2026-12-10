@@ -15,7 +15,6 @@ Phase IV work.
   the review/journal workflow.
 - Add a pull request template that targets `dev` and asks for the verification performed.
 - Add bug-report and feature-request issue templates with a chooser configuration.
-- Add `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and link it from the guide.
 - Add a short Contributing section to `README.md`; update the roadmap status.
 - Delete the merged remote branches `BashServer` and `feature/phase-iii-user-experience`.
 
@@ -24,6 +23,8 @@ Phase IV work.
 - Runtime behavior, plugins, the installer, or the release process.
 - Making the reviewer or journal a required GitHub status check.
 - Governance, maintainer roles, a CLA, or a support forum.
+- A code of conduct. Perpend has no community to govern yet; revisit when there are regular
+  contributors.
 - Reproducing `harness/process.md`; the guide links to it.
 - Cutting a release; onboarding precedes `0.2.0`.
 

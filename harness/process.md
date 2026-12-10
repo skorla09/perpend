@@ -337,7 +337,6 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
 ├── update.sh
 ├── AGENTS.md                # agent spine
 ├── CONTRIBUTING.md          # contributor guide
-├── CODE_OF_CONDUCT.md       # community standard
 ├── harness/
 │   ├── process.md           # this file: protocol, review rubric, project facts
 │   ├── exemplars/           # annotated examples of the standard

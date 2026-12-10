@@ -12,8 +12,7 @@
 - [x] 2.3 Add `.github/ISSUE_TEMPLATE/bug_report.yml`
 - [x] 2.4 Add `.github/ISSUE_TEMPLATE/feature_request.yml`
 - [x] 2.5 Add `.github/ISSUE_TEMPLATE/config.yml`
-- [x] 2.6 Add `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1)
-- [x] 2.7 Add a Contributing section to `README.md`
+- [x] 2.6 Add a Contributing section to `README.md`
 
 ## 3. Verification
 

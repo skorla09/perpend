@@ -20,7 +20,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `docs/journal/` records review findings and how they were resolved, one file per pull request; `scripts/check-journal.sh` validates entry shape in CI.
 - `CONTRIBUTING.md` explains setup, the `dev` branch model, commit format, verification, and review for new contributors.
 - GitHub issue templates (bug report, feature request) and a pull request template that targets `dev` set expectations before a change is opened.
-- `CODE_OF_CONDUCT.md` adopts Contributor Covenant 2.1 and names a reporting contact.
 - `install.sh` accepts `--source DIR` to install from a local checkout and `--dry-run` to preview an install without changing the install directory.
 
 ### Changed

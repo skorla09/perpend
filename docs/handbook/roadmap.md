@@ -157,10 +157,10 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 - Installation and update scripts (`install.sh`, `update.sh`)
 - Semantic versioning, a `VERSION` file, `:PerpendVersion`, and a documented release process (ADR-006, N-027)
 - A branching model that keeps `main` release-only and `dev` as the integration branch (ADR-007)
-- Contributor onboarding: `CONTRIBUTING.md`, issue and pull request templates, a code of conduct, and CI
+- Contributor onboarding: `CONTRIBUTING.md`, issue and pull request templates, and CI
 
 `v0.1.0` was published on 2026-12-02. Contributor onboarding is documented in `CONTRIBUTING.md`,
-with issue and pull request templates and a code of conduct; CI runs the same checks the guide asks
+with issue and pull request templates; CI runs the same checks the guide asks
 contributors to run. The next release will carry the accumulated changes. The release record is
 `openspec/changes/first-release-plan.md`.
 

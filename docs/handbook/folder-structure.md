@@ -48,7 +48,6 @@ The directories mirror the separation:
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `AGENTS.md` — the always-loaded agent spine: read order, protocol summary, non-negotiables, path map.
 - `CONTRIBUTING.md` — the contributor guide: setup, branches, commits, verification, and review.
-- `CODE_OF_CONDUCT.md` — the community standard and its enforcement process.
 - `harness/` — the agent harness: process document, exemplars, and executable gates (ADR-008).
 - `docs/` — the Handbook, the Architecture Decision Records, and the review journal.
 - `.opencode/` — the read-only reviewer agent and the `/review-pr` command.

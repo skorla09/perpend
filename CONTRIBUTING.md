@@ -133,11 +133,6 @@ gate.
   the journal.
 - Keep the diff small. A root-cause fix with tests and docs is easier to review than a broad rewrite.
 
-## Code of conduct
-
-Participation is covered by the [Code of Conduct](CODE_OF_CONDUCT.md). Report unacceptable behavior
-to the maintainer at skorla09@gmail.com.
-
 ## Releases
 
 Releases are cut by the maintainer from `dev` to `main` following
