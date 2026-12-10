@@ -159,10 +159,10 @@ Phase III is complete as of 2026-11-15. The remaining interactive checks in the 
 - A branching model that keeps `main` release-only and `dev` as the integration branch (ADR-007)
 - Contributor onboarding: `CONTRIBUTING.md`, issue and pull request templates, and CI
 
-`v0.1.0` was published on 2026-12-02. Contributor onboarding is documented in `CONTRIBUTING.md`,
-with issue and pull request templates; CI runs the same checks the guide asks
-contributors to run. The next release will carry the accumulated changes. The release record is
-`openspec/changes/first-release-plan.md`.
+`v0.1.0` was published on 2026-12-02 and `v0.2.0` on 2026-12-10, followed by `v0.2.1`, which fixed
+the CI range gate for the first harness-era promotion. Contributor onboarding is documented in
+`CONTRIBUTING.md`, with issue and pull request templates; CI runs the same checks the guide asks
+contributors to run. The first release record is `openspec/changes/first-release-plan.md`.
 
 ---
 
