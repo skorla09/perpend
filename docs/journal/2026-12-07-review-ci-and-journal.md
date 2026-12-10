@@ -71,3 +71,27 @@
 - **Fix:** changed the wording to "without changing the install directory" in the README, both usage texts, both runtime dry-run messages, and the changelog.
 - **Where:** `README.md:215` (`The installer`)
 - **Verified:** `bash install.sh --help`
+
+## The reviewer defaulted to `main` as its base
+
+- **PR:** none
+- **Status:** applied
+- **Severity:** medium
+- **Commit:** c43ac1d
+- **Rule:** ADR-007 — branch model; `harness/process.md` — commit and integrate
+- **Finding:** The reviewer agent and `/review-pr` defaulted to `git diff main...HEAD`, but feature branches integrate into `dev` and `main` is release-only. A review would include every unreleased `dev` commit and report it as part of the change.
+- **Fix:** default the base to `dev` in both the agent procedure and the command prompt.
+- **Where:** `.opencode/commands/review-pr.md:12` (`/review-pr`)
+- **Verified:** `grep -n 'dev' .opencode/commands/review-pr.md`
+
+## The reviewer read a superseded document and claimed checks it did not run
+
+- **PR:** none
+- **Status:** applied
+- **Severity:** low
+- **Commit:** c43ac1d
+- **Rule:** ADR-008 — the harness owns the operational rules
+- **Finding:** The reviewer listed `docs/handbook/agent-guide.md` as the operational rules even though it is superseded, omitted the harness gates from its local checks, and the agent guide said the reviewer runs the installer round trip that the same guide says it does not run.
+- **Fix:** read `harness/process.md` as the rule source, treat the guide as background, add `SKIP_SMOKE=1 bash harness/gates/pre-commit.sh --all`, and state that CI owns the installer round trip.
+- **Where:** `.opencode/agents/reviewer.md:85` (`Establish the reference`)
+- **Verified:** `grep -n 'harness/process.md\|pre-commit.sh --all' .opencode/agents/reviewer.md`
