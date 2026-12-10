@@ -46,9 +46,12 @@ The directories mirror the separation:
 - `stylua.toml` — StyLua configuration; two-space indentation for all Lua files.
 - `install.sh` — installs the runtime files into the Neovim config directory.
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
+- `AGENTS.md` — the always-loaded agent spine: read order, protocol summary, non-negotiables, path map.
+- `harness/` — the agent harness: process document, exemplars, and executable gates (ADR-008).
 - `docs/` — the Handbook and Architecture Decision Records.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
+- `.githooks/` — `pre-commit` and `commit-msg` wrappers installed via `scripts/install-hooks.sh`.
 - `scripts/smoke.sh` — headless startup test with dashboard, notifier, configured-shell, and version assertions.
 - Root-level scratch files (`*.tsx`, `*.js`, `*.py`, etc.) are not part of the configuration and are ignored only at the repository root.
 
@@ -124,6 +127,23 @@ before plugin runtime files and would lose overlapping keys (N-024).
 
 ---
 
+# HARNESS/
+
+The agent harness has two parts (ADR-008):
+
+| Path | Responsibility |
+| ---- | -------------- |
+| `harness/process.md` | Process and Perpend facts: protocol, review rubric, plugins, LSP, keymaps, conventions, layout |
+| `harness/exemplars/` | Annotated examples of the standard |
+| `harness/gates/` | Executable checks for branch, commit message, change sets, docs coupling, formatting, and smoke |
+
+`process.md` describes how work moves from request to release and what Perpend is. `gates/` enforces
+the mechanical rules and never gates judgment.
+
+`AGENTS.md` is a spine that points into these paths; depth loads on demand.
+
+---
+
 # DOCS/
 
 Preserved knowledge.
@@ -141,7 +161,9 @@ Preserved knowledge.
 - A new LSP server requiring options? → `lsp/<server>.lua`. If the built-in
   config already defines that key, override it with `vim.lsp.config()` in
   `lua/config/lsp.lua` (N-024).
-- A significant decision? → an ADR.
+- A significant decision? → an ADR, and update `harness/process.md` if the facts change.
+- A change to the engineering process? → `harness/process.md`, then the matching gate in `harness/gates/`.
+- A new check on commits? → `harness/gates/`, wired through `.githooks/` and the CI workflow.
 - A new release? → follow `docs/handbook/release-process.md` and update `VERSION` and `CHANGELOG.md`.
 - Significant findings from research? → `docs/handbook/research-notes.md`.
 

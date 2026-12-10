@@ -6,6 +6,12 @@
 
 This document defines how AI agents should work within the Perpend repository.
 
+> **Superseded (2026-12-03).** The operational rules now live in
+> [`harness/process.md`](../../harness/process.md) and the executable checks in
+> [`harness/gates/`](../../harness/gates/), with `AGENTS.md` as the entry point (ADR-008).
+> This chapter is preserved as narrative background; where the two differ, `harness/process.md`
+> wins. It can be reduced to a pointer once no reference depends on the detail here.
+
 It is an operational guide for agents, not a replacement for the Perpend Handbook.
 
 Agents should use the repository's existing documentation, architecture, ADRs, implementation, and external authoritative sources as evidence before proposing or implementing changes.

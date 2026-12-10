@@ -388,7 +388,12 @@ perpend/
 ├── stylua.toml              # Lua formatting (two-space indentation)
 ├── install.sh               # Installation script
 ├── update.sh                # Update script for existing installations
-├── AGENTS.md                # Agent operating rules
+├── AGENTS.md                # Agent entry point
+├── harness/
+│   ├── process.md           # Process, review rubric, and Perpend facts
+│   ├── exemplars/           # Annotated examples of the standard
+│   └── gates/               # Enforced checks run by hooks and CI
+├── .githooks/               # pre-commit and commit-msg gate wiring
 ├── lsp/
 │   └── lua_ls.lua           # Per-server LSP config
 ├── lua/
@@ -400,6 +405,7 @@ perpend/
 │   └── handbook/            # Engineering companion
 ├── openspec/                # Spec-driven change records
 └── scripts/
+    ├── install-hooks.sh     # Point git at .githooks
     └── smoke.sh             # Startup smoke test
 ```
 

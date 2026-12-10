@@ -32,7 +32,7 @@ OUTPUT="$(
 }
 
 # `grep -E` keeps the alternation portable across GNU and BSD grep.
-if printf '%s\n' "$OUTPUT" | grep -Eqi 'error|traceback'; then
+if grep -Eqi 'error|traceback' <<<"$OUTPUT"; then
     echo "Perpend smoke test FAILED — errors found in output" >&2
     echo "$OUTPUT" >&2
     exit 1

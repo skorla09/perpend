@@ -1,0 +1,68 @@
+name: gates
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NVIM_VERSION: v0.12.6
+  STYLUA_VERSION: v2.6.0
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ env.NVIM_VERSION }}
+
+      - name: Install StyLua
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/stylua.zip" \
+            "https://github.com/JohnnyMorganz/StyLua/releases/download/${STYLUA_VERSION}/stylua-linux-x86_64.zip"
+          unzip -q "$RUNNER_TEMP/stylua.zip" -d "$RUNNER_TEMP/stylua"
+          echo "$RUNNER_TEMP/stylua" >> "$GITHUB_PATH"
+
+      - name: Cache plugins and parsers
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/nvim/lazy
+            ~/.local/share/nvim/site
+          key: nvim-${{ runner.os }}-${{ hashFiles('lazy-lock.json', 'lua/config/treesitter.lua') }}
+          restore-keys: |
+            nvim-${{ runner.os }}-
+
+      - name: Point Neovim at the checkout
+        run: |
+          mkdir -p "$HOME/.config"
+          ln -sfn "$GITHUB_WORKSPACE" "$HOME/.config/nvim"
+
+      - name: Restore pinned plugins
+        run: |
+          nvim --headless -c "Lazy! restore" -c "qa"
+          # lazy.nvim rewrites its own lock entry when the bootstrap clone is
+          # newer than the lockfile. Keep the checkout clean; the manager is
+          # not part of the smoke test.
+          git checkout -- lazy-lock.json
+
+      - name: Run gates
+        run: bash harness/gates/pre-commit.sh --all
+
+      - name: Check commits in range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash harness/gates/ci.sh "$BASE_SHA"
+
+      - name: Gate self-test
+        run: bash harness/gates/selftest.sh
