@@ -47,10 +47,11 @@ The directories mirror the separation:
 - `install.sh` — installs the runtime files into the Neovim config directory.
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `AGENTS.md` — the always-loaded agent spine: read order, protocol summary, non-negotiables, path map.
+- `CONTRIBUTING.md` — the contributor guide: setup, branches, commits, verification, and review.
 - `harness/` — the agent harness: process document, exemplars, and executable gates (ADR-008).
 - `docs/` — the Handbook, the Architecture Decision Records, and the review journal.
 - `.opencode/` — the read-only reviewer agent and the `/review-pr` command.
-- `.github/` — the CI workflow and the composite action that installs the pinned Neovim and tree-sitter toolchain.
+- `.github/` — the CI workflow, the composite action that installs the pinned Neovim and tree-sitter toolchain, and the issue and pull request templates.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
 - `.githooks/` — `pre-commit` and `commit-msg` wrappers installed via `scripts/install-hooks.sh`.

@@ -48,6 +48,8 @@ The published release notes were GitHub's generated "What's Changed" text rather
 
 # AFTER THE RELEASE — COMMUNITY ONBOARDING
 
+**Status:** Addressed after the release; tracked by `openspec/changes/community-onboarding/`.
+
 The remaining Phase IV work:
 
 - Add `CONTRIBUTING.md` with setup, branch (`dev`), commit, and verification guidance.

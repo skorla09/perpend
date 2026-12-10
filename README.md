@@ -79,7 +79,7 @@ Each layer depends on the ones beneath it while remaining responsible only for i
 - Which-Key enabled for buffer-local keymap discovery (N-016)
 - UI consistency through a colorscheme switcher (N-017)
 
-**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, `v0.1.0` is released, and semantic versioning with a documented release process and branching model is defined (ADR-006, ADR-007). Community onboarding remains.
+**Phase IV — Release & Distribution** is current. The framework-aware language servers (Vue, Svelte, Astro, MDX) and the Bash server (N-024, N-026), plus the missing-server install hint, are implemented. `install.sh` and `update.sh` are available, `v0.1.0` is released, and semantic versioning with a documented release process and branching model is defined (ADR-006, ADR-007). Contributor onboarding is documented in [`CONTRIBUTING.md`](CONTRIBUTING.md), with issue and pull request templates. The next release will carry the accumulated changes.
 
 ---
 
@@ -391,6 +391,7 @@ perpend/
 ├── install.sh               # Installation script
 ├── update.sh                # Update script for existing installations
 ├── AGENTS.md                # Agent entry point
+├── CONTRIBUTING.md          # Contributor guide
 ├── harness/
 │   ├── process.md           # Process, review rubric, and Perpend facts
 │   ├── exemplars/           # Annotated examples of the standard
@@ -408,7 +409,7 @@ perpend/
 │   └── journal/             # Review findings and fixes
 ├── openspec/                # Spec-driven change records
 ├── .opencode/               # Reviewer agent and /review-pr command
-├── .github/                 # CI workflow and toolchain action
+├── .github/                 # CI, toolchain action, issue and PR templates
 └── scripts/
     ├── check-conventions.sh # Mechanical project-rule checks
     ├── check-journal.sh     # Validates docs/journal entries
@@ -416,6 +417,15 @@ perpend/
     ├── smoke.sh             # Startup smoke test
     └── verify-release.sh    # Release metadata and tag consistency check
 ```
+
+---
+
+## Contributing
+
+Perpend is a learning project and contributions are welcome. Start with
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, the `dev` branch model, commit and verification
+requirements, and the review workflow. Bug reports and feature requests use the GitHub issue
+templates.
 
 ---
 

@@ -1,0 +1,88 @@
+name: Bug report
+description: Report behavior that differs from what Perpend promises
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues first. If the problem is a question about scope or setup, open a
+        blank issue instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the behavior and why it differs from the documentation or a reasonable expectation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Neovim with ...
+        2. Open a ... buffer
+        3. Run ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: input
+    id: perpend-version
+    attributes:
+      label: Perpend version
+      description: Output of `:PerpendVersion` or the `VERSION` file.
+    validations:
+      required: true
+
+  - type: input
+    id: neovim-version
+    attributes:
+      label: Neovim version
+      description: Output of `nvim --version | head -n 1`.
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Install method
+      options:
+        - install.sh from main
+        - install.sh --source from a checkout
+        - Symlinked checkout
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Paste `:checkhealth` output, a stack trace, or the exact error message.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Recent changes to your config, plugins, or environment that might matter.
+    validations:
+      required: false

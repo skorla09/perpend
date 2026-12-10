@@ -1,0 +1,53 @@
+name: Feature request
+description: Propose a capability that fits Perpend's scope
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Perpend includes only what most developers need most of the time. Read the roadmap and the
+        plugin guidelines before proposing a new default; workflow-specific tools usually belong in
+        the integration patterns instead.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the daily workflow that is harder than it should be.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest change that solves the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools, configuration, or integration patterns that might already solve it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope check
+      description: |
+        Which roadmap phase does this belong to? Should it be a default or a documented integration
+        pattern? Does it add a dependency, and why can the existing tools not cover it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Links, prior art, or a sketch of the configuration.
+    validations:
+      required: false

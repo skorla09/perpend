@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `scripts/check-conventions.sh` enforces the mechanical rules from `AGENTS.md` and the ADRs: no Mason, the native LSP API, `vim.keymap.set`, no hardcoded shell path, and a committed lockfile.
 - `.opencode/agents/reviewer.md` and `/review-pr` provide a read-only reviewer that checks a change against the project rules and reports findings with a fix and a verification command.
 - `docs/journal/` records review findings and how they were resolved, one file per pull request; `scripts/check-journal.sh` validates entry shape in CI.
+- `CONTRIBUTING.md` explains setup, the `dev` branch model, commit format, verification, and review for new contributors.
+- GitHub issue templates (bug report, feature request) and a pull request template that targets `dev` set expectations before a change is opened.
 - `install.sh` accepts `--source DIR` to install from a local checkout and `--dry-run` to preview an install without changing the install directory.
 
 ### Changed

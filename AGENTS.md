@@ -52,8 +52,9 @@ one file per pull request, using `docs/journal/TEMPLATE.md`.
 | `docs/adr/` | architectural decisions |
 | `docs/handbook/` | philosophy, principles, roadmap, research notes, release process |
 | `docs/journal/` | review findings and their fixes, one file per pull request |
+| `CONTRIBUTING.md` | contributor guide |
 | `.opencode/` | read-only reviewer agent and `/review-pr` command |
-| `.github/` | CI workflows and the setup action |
+| `.github/` | CI workflows, the setup action, and issue and pull request templates |
 | `openspec/changes/` | active change sets (proposal, design, tasks) |
 | `scripts/` | smoke, release verification, convention and journal checks |
 
