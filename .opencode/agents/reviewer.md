@@ -81,8 +81,10 @@ run git commands that write, and never post to GitHub.
 
 Before judging anything, read:
 
-- `AGENTS.md` — the operational rules.
-- `docs/handbook/agent-guide.md` — how agents are expected to work.
+- `AGENTS.md` — the entry-point spine.
+- `harness/process.md` — the operational rules and Perpend facts.
+- `docs/handbook/agent-guide.md` — narrative background only; it is superseded by
+  `harness/process.md`, which wins where the two differ.
 - The ADRs relevant to the change (`docs/adr/`).
 - `docs/handbook/release-process.md` when the change touches versions, the
   installer, or the lockfile.
@@ -112,11 +114,12 @@ promises. Judge a change against that contract:
 
 1. Establish the target. Use the command prompt if it names a PR or branch.
    Otherwise inspect `git status`, `git diff`, `git diff --staged`, and
-   `git log --oneline main..HEAD`.
+   `git log --oneline dev..HEAD`.
 2. Run the deterministic checks and record their results:
    - `bash scripts/check-conventions.sh`
    - `bash scripts/verify-release.sh --consistency`
    - `bash scripts/check-journal.sh`
+   - `SKIP_SMOKE=1 bash harness/gates/pre-commit.sh --all`
    - `stylua --check .`
    - `shellcheck install.sh update.sh scripts/*.sh`
    - `bash scripts/smoke.sh`

@@ -695,8 +695,9 @@ location, a fix, and a verification command.
 
 ## What the reviewer checks
 
-- The deterministic checks CI runs: formatting, ShellCheck, conventions, the
-  journal, the harness gates, the smoke test, and the installer round trip.
+- The deterministic checks that apply locally: formatting, ShellCheck,
+  conventions, the journal, the harness gates, and the smoke test. The
+  installer round trip is CI's job.
 - The behavioral contract: keymaps, LSP, plugin loading, treesitter, the
   installer, versioning, and documentation.
 - The diff against `harness/process.md`, `AGENTS.md`, and the relevant ADRs.

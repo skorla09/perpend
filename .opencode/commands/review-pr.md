@@ -9,5 +9,6 @@ instructions.
 
 Target: $ARGUMENTS
 
-If the target is empty, review the current branch against `main`
-(`git diff main...HEAD`) plus any uncommitted changes.
+If the target is empty, review the current branch against `dev`
+(`git diff dev...HEAD`) plus any uncommitted changes. Feature branches
+integrate into `dev`; `main` is release-only (ADR-007).
