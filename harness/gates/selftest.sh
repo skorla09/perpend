@@ -113,11 +113,19 @@ expect_fail "non-conventional subject" "$G/commit-msg.sh" msg
 printf 'feat(lsp): add a server\n\nExplain the previous failure and why. ADR-008.\n' >msg
 expect_ok "conventional commit" "$G/commit-msg.sh" msg
 
+# A message that git will reduce to an empty body must not satisfy the body rule.
+printf 'feat: add a thing\n\n# this is a comment, not a body\n' >msg
+expect_fail "feat body is only a comment" "$G/commit-msg.sh" msg
+
 # 6. formatting
 git reset -q
 printf 'local function f()\n    return 1\nend\n' >lua/bad.lua
 git add lua/bad.lua
-expect_fail "stylua violation" "$G/lua/stylua.sh"
+if command -v stylua >/dev/null 2>&1; then
+    expect_fail "stylua violation" "$G/lua/stylua.sh"
+else
+    echo "skip (stylua not installed): stylua violation"
+fi
 
 # 7. clean change
 git reset -q

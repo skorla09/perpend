@@ -2,10 +2,9 @@
 
 ## 1. Implementation
 
-- [x] 1.1 Extract the runtime-agnostic protocol, review rubric, and three annotated exemplars
-      into `harness/canon/`.
-- [x] 1.2 Move the Perpend-specific inventory into `harness/project.md` and reduce `AGENTS.md`
-      to a spine.
+- [x] 1.1 Consolidate the protocol, review rubric, and Perpend inventory into `harness/process.md`;
+      move the three annotated exemplars to `harness/exemplars/`.
+- [x] 1.2 Reduce `AGENTS.md` to a spine.
 - [x] 1.3 Add the structural change-set validator in bash (`core/change-lint.sh`); audit mode
       reports legacy gaps without blocking.
 - [x] 1.4 Add the gates: `branch`, `stylua`, `smoke`, `change-lint`, `spec-present`,
@@ -16,7 +15,7 @@
 ## 2. Verification
 
 - [x] 2.1 `bash harness/gates/selftest.sh` blocks every rule it is meant to block and passes a
-      clean change (13 cases).
+      clean change.
 - [x] 2.2 `bash harness/gates/pre-commit.sh --all` exits 0 on `dev`; the audit prints warnings
       for change sets written before this harness.
 - [x] 2.3 `bash scripts/smoke.sh` passes untouched.
@@ -29,8 +28,9 @@
 - [x] 3.1 Add the change set (`proposal.md`, `design.md`, `tasks.md`) and ADR-008.
 - [x] 3.2 Update the README and folder-structure chapter with `harness/` and `.githooks/`.
 - [x] 3.3 Add an Unreleased entry to `CHANGELOG.md`.
-- [x] 3.4 Mark `docs/handbook/agent-guide.md` as superseded by the canon, with a pointer and a note
-      that the canon wins. Full removal is deferred until no reference depends on it.
+- [x] 3.4 Mark `docs/handbook/agent-guide.md` as superseded by `harness/process.md`, with a pointer
+      and a note that the process document wins. Full removal is deferred until no reference depends
+      on it.
 
 ## 4. Follow-up
 

@@ -19,9 +19,9 @@ case "$subject" in
 esac
 
 status=0
-body="$(tail -n +2 "$msg_file" | sed '/^[[:space:]]*$/d' || true)"
+body="$(tail -n +2 "$msg_file" | sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' || true)"
 
-if ! printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|chore|build|ci|release)(\([a-z0-9._-]+\))?: .+'; then
+if ! grep -Eq '^(feat|fix|docs|style|refactor|perf|test|chore|build|ci|release)(\([a-z0-9._-]+\))?: .+' <<<"$subject"; then
     echo "ERROR: subject must be 'type(scope): imperative summary' — got: $subject" >&2
     status=1
 fi
@@ -31,7 +31,7 @@ if [ "${#subject}" -gt 72 ]; then
     status=1
 fi
 
-if printf '%s' "$subject" | grep -Eq '^(feat|fix)(\(|:)'; then
+if grep -Eq '^(feat|fix)(\(|:)' <<<"$subject"; then
     if [ -z "$body" ]; then
         echo "ERROR: feat/fix commits need a body: the failure mode and why" >&2
         status=1
@@ -39,7 +39,7 @@ if printf '%s' "$subject" | grep -Eq '^(feat|fix)(\(|:)'; then
 fi
 
 if [ -n "$body" ]; then
-    if ! printf '%s' "$body" | grep -Eq 'N-[0-9]{3}|ADR-[0-9]{3}|https?://|Refs:[[:space:]]+none'; then
+    if ! grep -Eq 'N-[0-9]{3}|ADR-[0-9]{3}|https?://|Refs:[[:space:]]+none' <<<"$body"; then
         echo "WARN: body has no N-/ADR/URL reference or 'Refs: none — <reason>'" >&2
     fi
 fi

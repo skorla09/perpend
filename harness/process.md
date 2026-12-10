@@ -1,10 +1,136 @@
-# Perpend — Project Overlay
+# Perpend Process
 
-Project-specific facts for agents. The process lives in `harness/canon/`; this file is what changes
-when Perpend changes.
+> **Establish the reference. Build with intention. Leave the workshop better than you found it.**
 
-If this file and the implementation disagree, the implementation wins — and the disagreement is a bug
-to fix.
+This is Perpend's operating process: how work moves from request to release, what the project is,
+and the judgment calls a reviewer owns. It is not a style guide. It is a sequence of artifacts and
+stop points.
+
+The executable checks live in `harness/gates/`; `AGENTS.md` is the short entry point that points
+here. Annotated exemplars of the standard live in `harness/exemplars/`.
+
+---
+
+# PROTOCOL
+
+## Tiers
+
+Classify the change before starting. The tier decides how much process it earns.
+
+| Tier | Examples | Required |
+| ---- | -------- | -------- |
+| **S** | typo, formatting, dead config, single-doc fix | no change set; run formatter and smoke if Lua changes |
+| **M** | behavior change in one subsystem, bug fix, new plugin option, tooling | OpenSpec change set + verification + docs |
+| **L** | new runtime subsystem, dependency, architecture, phase completion, release process | M + ADR + explicit human sign-off |
+
+If unsure between two tiers, choose the higher one and ask.
+
+## The eight stages
+
+1. **Context.** Read the roadmap, the active phase, the principles, and the ADRs that constrain the
+   area. Exit when you can answer the context check: phase, objective, principles, ADRs, current
+   implementation, files likely affected, verified constraints, unknowns, next step.
+
+2. **Recon.** Inspect the implementation first and current upstream documentation second.
+   Memory is a hypothesis, not evidence. Exit when the behavior is reproduced or the API is verified.
+
+3. **Record.** Findings go to a numbered research note; decisions go to an ADR. Never mix them.
+   Exit when a future reader can retrace the evidence.
+
+4. **Specify.** M/L only: proposal (Why, What Changes, Non-goals, Impact, Principles) → design
+   (Current State, Solution, Alternatives Considered, Risks, Testing Strategy) → tasks (≤2 h chunks,
+   including verification and documentation). Exit when the non-goals are explicit.
+
+5. **Implement small.** Fix the cause, not the symptom. Prefer deletion to preservation.
+   Exit when the diff contains only what the problem requires.
+
+6. **Verify.** Run the smoke test, add headless assertions for the bug class, and check real projects
+   where behavior is environmental. Exit when you can name what a regression would fail.
+
+7. **Document in the same commit.** A behavior change moves README, AGENTS.md, handbook, and roadmap
+   with it. Exit when no document describes the old behavior.
+
+8. **Commit and integrate.** `type(scope): imperative`. The body states the previous failure mode and
+   why the new behavior is correct, with N-/ADR/URL references. Feature work integrates on `dev`;
+   `main` is release-only. Exit when the commit is independently reviewable.
+
+## Stop and ask
+
+Stop instead of guessing when:
+
+- two authoritative sources conflict;
+- the roadmap and the implementation disagree;
+- an ADR conflicts with the request;
+- a foundational document would change;
+- project history cannot be verified;
+- external documentation is contradictory;
+- version compatibility is uncertain;
+- the task forces a materially different architecture.
+
+Say which source conflicts and what you could not verify. An unanswered question is cheaper than an
+invented answer.
+
+## Anti-patterns
+
+- Reading the docs instead of the code, or the code instead of the docs.
+- A change set written after the implementation to justify it.
+- One large commit that mixes behavior, refactor, and formatting.
+- `Docs: none` when the behavior is user-visible.
+- Extending scope because an adjacent improvement is visible.
+
+---
+
+# REVIEW
+
+> Reject the change, not the author.
+
+Run this before declaring work complete, and when reviewing a diff produced by another agent.
+The gates in `harness/gates/` enforce the mechanical rules. The items below are the judgment calls a
+human still owns.
+
+## Reject if
+
+1. **Behavior changed without a record.** A behavior change with no change set, no ADR, and no
+   research note cannot be traced. Ask which artifact authorized it.
+
+2. **Docs lag the code.** If the commit changes what a user or maintainer observes, the describing
+   document must change in the same commit. `Docs: none` is valid only when nothing observable changed.
+
+3. **Scope is larger than the problem.** Unrelated files, drive-by reformatting, or a second fix
+   smuggled into the diff. Split it.
+
+4. **Dead weight is preserved or unexplained.** Disabled config stays only with a reason. A no-op
+   config file is deleted, not kept.
+
+5. **A dependency arrives without a case.** Name the problem it solves and why the existing tools
+   cannot. "Popular" is not a case.
+
+6. **Portability is assumed.** Hardcoded absolute paths, a shell or binary that may not exist, or
+   behavior verified on only one platform. State the platforms tested.
+
+7. **The commit explains what, not why.** The body should describe the previous failure mode and the
+   reasoning. A restatement of the diff is noise.
+
+8. **A testable bug class has no test.** If a regression could be caught by the smoke test or a
+   headless assertion, add it in the same commit.
+
+9. **History is asserted, not shown.** No claim that something was decided, tried, or abandoned
+   without a verifiable artifact. Say "I could not verify this."
+
+## The five questions
+
+1. What problem does this solve, and was it reproduced?
+2. What is the smallest change that solves it?
+3. What was verified, and what would catch a regression?
+4. What did the author change their mind about, and is that recorded?
+5. Could the next reader explain this without asking?
+
+---
+
+# PROJECT FACTS
+
+Facts about Perpend that the protocol depends on. If this section and the implementation disagree,
+the implementation wins — and the disagreement is a bug to fix.
 
 ## Identity
 
@@ -202,9 +328,9 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
 ├── update.sh
 ├── AGENTS.md                # agent spine
 ├── harness/
-│   ├── canon/               # runtime-agnostic protocol, review, exemplars
-│   ├── gates/               # enforced checks
-│   └── project.md           # this file
+│   ├── process.md           # this file: protocol, review rubric, project facts
+│   ├── exemplars/           # annotated examples of the standard
+│   └── gates/               # enforced checks
 ├── docs/
 │   ├── adr/
 │   └── handbook/

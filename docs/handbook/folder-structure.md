@@ -47,7 +47,7 @@ The directories mirror the separation:
 - `install.sh` — installs the runtime files into the Neovim config directory.
 - `update.sh` — applies the latest runtime files to an existing installation, keeping a backup.
 - `AGENTS.md` — the always-loaded agent spine: read order, protocol summary, non-negotiables, path map.
-- `harness/` — the agent harness: portable canon, Perpend overlay, and executable gates (ADR-008).
+- `harness/` — the agent harness: process document, exemplars, and executable gates (ADR-008).
 - `docs/` — the Handbook and Architecture Decision Records.
 - `openspec/` — spec-driven change records for substantial features.
 - `lsp/` — per-server configs consumed by Neovim's native LSP system.
@@ -129,16 +129,16 @@ before plugin runtime files and would lose overlapping keys (N-024).
 
 # HARNESS/
 
-The agent harness is split into three layers with one-directional dependencies (ADR-008):
+The agent harness has two parts (ADR-008):
 
 | Path | Responsibility |
 | ---- | -------------- |
-| `harness/canon/` | Runtime-agnostic process: protocol, review rubric, annotated exemplars |
-| `harness/project.md` | Perpend facts: plugins, LSP, keymaps, conventions, layout |
-| `harness/gates/` | Executable checks; the only layer an adapter or CI needs to invoke |
+| `harness/process.md` | Process and Perpend facts: protocol, review rubric, plugins, LSP, keymaps, conventions, layout |
+| `harness/exemplars/` | Annotated examples of the standard |
+| `harness/gates/` | Executable checks for branch, commit message, change sets, docs coupling, formatting, and smoke |
 
-`canon/` describes how work moves from request to release. `project.md` describes what Perpend is.
-`gates/` enforces the mechanical rules and never gates judgment.
+`process.md` describes how work moves from request to release and what Perpend is. `gates/` enforces
+the mechanical rules and never gates judgment.
 
 `AGENTS.md` is a spine that points into these paths; depth loads on demand.
 
@@ -161,8 +161,8 @@ Preserved knowledge.
 - A new LSP server requiring options? → `lsp/<server>.lua`. If the built-in
   config already defines that key, override it with `vim.lsp.config()` in
   `lua/config/lsp.lua` (N-024).
-- A significant decision? → an ADR, and update `harness/project.md` if the facts change.
-- A change to the engineering process? → `harness/canon/`, then the matching gate in `harness/gates/`.
+- A significant decision? → an ADR, and update `harness/process.md` if the facts change.
+- A change to the engineering process? → `harness/process.md`, then the matching gate in `harness/gates/`.
 - A new check on commits? → `harness/gates/`, wired through `.githooks/` and the CI workflow.
 - A new release? → follow `docs/handbook/release-process.md` and update `VERSION` and `CHANGELOG.md`.
 - Significant findings from research? → `docs/handbook/research-notes.md`.

@@ -18,7 +18,7 @@ If two sources conflict, stop and investigate. Do not silently pick one.
 ## Protocol
 
 Classify the task first: **S** (typo, format, dead config), **M** (behavior change), **L** (new
-runtime subsystem, dependency, architecture, release). Full rules: `harness/canon/protocol.md`.
+runtime subsystem, dependency, architecture, release). Full rules: `harness/process.md`.
 
 1. **Context** — phase, objective, principles, ADRs, current implementation.
 2. **Recon** — inspect the code first, verify upstream docs second. Memory is a hypothesis.
@@ -44,8 +44,8 @@ runtime subsystem, dependency, architecture, release). Full rules: `harness/cano
 
 | Path | Contents |
 | ---- | -------- |
-| `harness/canon/` | runtime-agnostic protocol, review rubric, exemplars |
-| `harness/project.md` | Perpend facts: plugins, LSP, keymaps, conventions, layout |
+| `harness/process.md` | protocol, review rubric, project facts |
+| `harness/exemplars/` | annotated examples of the standard |
 | `docs/adr/` | architectural decisions |
 | `docs/handbook/` | philosophy, principles, roadmap, research notes, release process |
 | `openspec/changes/` | active change sets (proposal, design, tasks) |
@@ -55,7 +55,7 @@ runtime subsystem, dependency, architecture, release). Full rules: `harness/cano
 
 Neovim 0.12+, lazy.nvim, no Mason, native `vim.lsp.enable()`, Lua indented with two spaces.
 The current phase is **IV — Release & Distribution**. The full inventory and conventions are in
-`harness/project.md`; the roadmap is authoritative for scope.
+`harness/process.md`; the roadmap is authoritative for scope.
 
 ## Before declaring done
 

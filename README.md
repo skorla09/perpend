@@ -390,9 +390,9 @@ perpend/
 ├── update.sh                # Update script for existing installations
 ├── AGENTS.md                # Agent entry point
 ├── harness/
-│   ├── canon/               # Runtime-agnostic process and exemplars
-│   ├── gates/               # Enforced checks run by hooks and CI
-│   └── project.md           # Perpend-specific agent reference
+│   ├── process.md           # Process, review rubric, and Perpend facts
+│   ├── exemplars/           # Annotated examples of the standard
+│   └── gates/               # Enforced checks run by hooks and CI
 ├── .githooks/               # pre-commit and commit-msg gate wiring
 ├── lsp/
 │   └── lua_ls.lua           # Per-server LSP config

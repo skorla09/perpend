@@ -50,7 +50,7 @@ for d in "${dirs[@]}"; do
     fi
 
     name="$(basename "${d%/}")"
-    if ! printf '%s' "$name" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+    if ! grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' <<<"$name"; then
         warn "$name: change directory name is not kebab-case"
     fi
     [ -f "$d/.openspec.yaml" ] || warn "$name: missing .openspec.yaml"

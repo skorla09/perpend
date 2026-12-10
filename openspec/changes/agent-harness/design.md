@@ -10,14 +10,14 @@ fix-up commits.
 
 ## Solution Components
 
-### 1. Three layers
+### 1. Two parts
 
-- **Canon** (`harness/canon/`): runtime-agnostic. Protocol, review rubric, exemplars.
-- **Project** (`harness/project.md`): Perpend facts. Changes when Perpend changes, not when a runtime
-  does.
-- **Gates** (`harness/gates/`): shell scripts. The only layer a runtime adapter must invoke.
+- **Process** (`harness/process.md` + `harness/exemplars/`): protocol, review rubric, Perpend facts,
+  and annotated examples. It changes when Perpend's process or facts change.
+- **Gates** (`harness/gates/`): shell scripts. The only part a hook or CI must invoke.
 
-An adapter (OpenCode, a product loop, CI) is correct when it runs the same gates against the same canon.
+The process is Perpend-specific. A hook, CI, or agent runtime is correct when it runs the same gates
+against the same process.
 
 ### 2. Tiering
 
@@ -51,10 +51,10 @@ Bash, no dependency. Checks required headings and section presence, not prose qu
 ## Risks
 
 - **False positives** block legitimate work. Mitigation: warn-mode ratchet and explicit opt-outs.
-- **Two sources of truth** reappear if `harness/project.md` is not updated. Mitigation: the docs gate
+- **Two sources of truth** reappear if `harness/process.md` is not updated. Mitigation: the docs gate
   covers behavior changes, and `AGENTS.md` points to one location.
-- **Gate bypass** (hooks are local). Mitigation: CI runs `--all`; the OpenCode adapter adds the same
-  invocation at the tool boundary.
+- **Gate bypass** (hooks are local). Mitigation: CI runs `--all`; the reviewer agent runs the same
+  invocation before it reports.
 
 ## Testing Strategy
 
