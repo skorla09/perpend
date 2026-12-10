@@ -29,6 +29,15 @@ if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
     exit 0
 fi
 
+# The message, change-set, and docs gates did not exist for Perpend's whole
+# history. A promotion range that starts before the gates were introduced would
+# judge commits that predate the rules. Start at the commit that introduced
+# them instead; normal pushes and pull requests already begin after it.
+gates_intro="$(git log --format=%H --diff-filter=A -- harness/gates/commit-msg.sh 2>/dev/null | tail -n 1)"
+if [ -n "$gates_intro" ] && git merge-base --is-ancestor "$base" "$gates_intro" 2>/dev/null; then
+    base="$gates_intro"
+fi
+
 commits="$(git rev-list --reverse "$base..HEAD" 2>/dev/null || true)"
 if [ -z "$commits" ]; then
     echo "ci: no commits in range"
