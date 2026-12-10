@@ -130,6 +130,10 @@ The mechanical gates live in `harness/gates/`. Judgment review runs through `/re
 in `docs/journal/`, one file per pull request, using `docs/journal/TEMPLATE.md`;
 `scripts/check-journal.sh` validates their shape in CI. The journal is a record, not a gate.
 
+The CI range check (`harness/gates/ci.sh`) starts at the commit that introduced the gates. A
+promotion that crosses that point therefore does not retroactively judge commits written before the
+rules existed; every commit at or after the introduction is still checked.
+
 ---
 
 # PROJECT FACTS

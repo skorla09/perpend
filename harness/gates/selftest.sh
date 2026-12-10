@@ -146,6 +146,22 @@ git add lua/y.lua
 git commit -qm "feat: add y"
 expect_fail "ci range blocks a commit without body/docs/change set" "$G/ci.sh" main
 
+# 9. a promotion range that starts before the gates existed
+git switch -q -c legacy main
+git commit -q --allow-empty -m "docs: a legacy subject written before the commit gate existed and far too long"
+mkdir -p harness/gates
+printf '#!/usr/bin/env bash\nexit 0\n' >harness/gates/commit-msg.sh
+git add harness/gates/commit-msg.sh
+git commit -qm "feat(harness): introduce the commit message gate
+
+The range check needs a starting point. ADR-008."
+git commit -q --allow-empty -m "fix(ci): start the range at the gate
+
+A promotion must not judge commits that predate the rules. ADR-008."
+expect_ok "ci range starts at the gate introduction" "$G/ci.sh" main
+git commit -q --allow-empty -m "docs: another subject written after the gate that is also far too long to pass"
+expect_fail "ci range still blocks a bad commit after the gate" "$G/ci.sh" main
+
 echo
 echo "selftest: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
