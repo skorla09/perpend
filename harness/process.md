@@ -336,6 +336,8 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
 ├── install.sh
 ├── update.sh
 ├── AGENTS.md                # agent spine
+├── CONTRIBUTING.md          # contributor guide
+├── CODE_OF_CONDUCT.md       # community standard
 ├── harness/
 │   ├── process.md           # this file: protocol, review rubric, project facts
 │   ├── exemplars/           # annotated examples of the standard
@@ -347,6 +349,8 @@ Neovim 0.12's default `K`, `gra`, `gri`, `grn`, `grr`, `grt`, and `grx` are inte
 ├── .opencode/               # reviewer agent and /review-pr command
 ├── .github/
 │   ├── actions/setup-toolchain/
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/ci.yml
 ├── openspec/
 │   ├── config.yaml
