@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - `main` is now release-only and development happens on `dev`; `install.sh` and `update.sh` still follow `main`, so the default install and update path always resolves to the latest release (ADR-007).
+- The smear cursor no longer draws particles. The particle configuration and the overrides that match the plugin defaults stay commented for future use; the trail keeps `damping` 0.65.
 - `AGENTS.md` is now a short spine that points at `harness/process.md` instead of duplicating the operational doctrine.
 - The release checklist verifies the finalized `dev` state, fast-forwards `main`, and pushes the branch and tag atomically.
 
