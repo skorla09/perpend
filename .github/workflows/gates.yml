@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: rhysd/action-setup-vim@v1
         with:
@@ -24,6 +26,11 @@ jobs:
 
       - name: Run gates
         run: bash harness/gates/pre-commit.sh --all
+
+      - name: Check commits in range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash harness/gates/ci.sh "$BASE_SHA"
 
       - name: Gate self-test
         run: bash harness/gates/selftest.sh

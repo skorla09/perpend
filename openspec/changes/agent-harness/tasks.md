@@ -11,6 +11,8 @@
       `docs-coupled`, `commit-msg`, `keymap-desc`.
 - [x] 1.5 Wire the gates into `.githooks/` and add `scripts/install-hooks.sh`.
 - [x] 1.6 Add the CI workflow that runs `pre-commit.sh --all` and the gate self-test.
+- [x] 1.7 Add `ci.sh` so CI checks every commit in the range for message format, spec presence,
+      and docs coupling; the staged gates alone cannot see a checkout.
 
 ## 2. Verification
 
@@ -21,7 +23,9 @@
 - [x] 2.3 `bash scripts/smoke.sh` passes untouched.
 - [x] 2.4 Manual: install the hooks (`scripts/install-hooks.sh`) and confirm a bad commit message is
       rejected in a real worktree.
-- [ ] 2.5 Manual: open a pull request and confirm the CI job runs the same gates.
+- [x] 2.5 The self-test also covers `ci.sh`: a clean commit range passes and a commit without a
+      body, docs, or change set blocks.
+- [ ] 2.6 Manual: open a pull request and confirm the CI job runs the same gates.
 
 ## 3. Documentation
 

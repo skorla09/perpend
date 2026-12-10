@@ -8,7 +8,12 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 MODE="${MODE:-warn}"
 msg_file="${1:-}"
 
-staged="$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)"
+# CI checks a commit range; locally we check the index.
+if [ -n "${HARNESS_CHANGED_FILES:-}" ]; then
+    staged="$HARNESS_CHANGED_FILES"
+else
+    staged="$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)"
+fi
 behavior="$(printf '%s\n' "$staged" | grep -E '^(lua/|lsp/|init\.lua$|install\.sh$|update\.sh$|lazy-lock\.json$)' || true)"
 changes="$(printf '%s\n' "$staged" | grep -E '^openspec/changes/[^/]+/' || true)"
 

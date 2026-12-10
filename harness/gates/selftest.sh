@@ -136,6 +136,16 @@ expect_ok "clean staged change (pre-commit)" "$G/pre-commit.sh" --staged
 printf 'feat: add a thing\n\nExplain the previous failure and why. ADR-008.\n' >msg
 expect_ok "clean staged change (commit-msg)" "$G/commit-msg.sh" msg
 
+# 8. commit-range checks (CI)
+git commit -q -F msg
+expect_ok "ci range passes a clean commit" "$G/ci.sh" main
+
+git switch -q -c ci-bad main
+printf 'return {}\n' >lua/y.lua
+git add lua/y.lua
+git commit -qm "feat: add y"
+expect_fail "ci range blocks a commit without body/docs/change set" "$G/ci.sh" main
+
 echo
 echo "selftest: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

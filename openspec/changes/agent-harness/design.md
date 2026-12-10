@@ -28,7 +28,9 @@ lowers the verification bar for behavior changes.
 
 `pre-commit.sh --staged` runs branch, stylua, smoke, and change-lint. `commit-msg.sh` runs
 subject/body/refs, spec-present, and docs-coupled, because it has both the message and the index.
-Each gate has `MODE=warn|block` for a one-line ratchet.
+CI has no index, so `ci.sh <base-ref>` walks every commit in the range and runs the same
+`commit-msg.sh` against that commit's message and changed paths. Each gate has
+`MODE=warn|block` for a one-line ratchet.
 
 ### 4. Explicit opt-outs
 
