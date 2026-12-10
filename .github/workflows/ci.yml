@@ -44,13 +44,41 @@ jobs:
           echo "$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}" >> "$GITHUB_PATH"
 
       - name: Run ShellCheck
-        run: shellcheck install.sh update.sh scripts/*.sh
+        run: |
+          shellcheck install.sh update.sh scripts/*.sh
+          shellcheck -x -e SC1091 harness/gates/*.sh harness/gates/*/*.sh
 
       - name: Check project conventions
         run: bash scripts/check-conventions.sh
 
       - name: Check journal entries
         run: bash scripts/check-journal.sh
+
+  harness:
+    name: Harness gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install StyLua
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/stylua.zip" \
+            "https://github.com/JohnnyMorganz/StyLua/releases/download/${STYLUA_VERSION}/stylua-linux-x86_64.zip"
+          unzip -q "$RUNNER_TEMP/stylua.zip" -d "$RUNNER_TEMP/stylua"
+          echo "$RUNNER_TEMP/stylua" >> "$GITHUB_PATH"
+
+      - name: Run gates
+        run: SKIP_SMOKE=1 bash harness/gates/pre-commit.sh --all
+
+      - name: Check commits in range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash harness/gates/ci.sh "$BASE_SHA"
+
+      - name: Gate self-test
+        run: bash harness/gates/selftest.sh
 
   smoke:
     name: Smoke test
@@ -82,7 +110,12 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE" "$HOME/.config/nvim"
 
       - name: Restore pinned plugins
-        run: nvim --headless "+Lazy! restore" +qa
+        run: |
+          nvim --headless -c "Lazy! restore" -c "qa"
+          # lazy.nvim rewrites its own lock entry when the bootstrap clone is
+          # newer than the lockfile. Keep the checkout clean; the manager is
+          # not part of the smoke test.
+          git checkout -- lazy-lock.json
 
       - name: Run the smoke test
         run: bash scripts/smoke.sh
