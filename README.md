@@ -306,76 +306,76 @@ Leader key is `<Space>`. Neovim 0.12's default LSP mappings are preserved.
 
 ### Navigation
 
-| Key | Action |
-|-----|--------|
-| `<C-h/j/k/l>` | Move between windows |
-| `<leader>e` | Toggle file explorer (neo-tree) |
-| `<leader>E` | Focus file explorer |
-| `<leader>ff` | Find files (Telescope) |
-| `<leader>fr` | Recent files |
-| `<leader>fg` | Live grep |
-| `<leader>fb` | Find buffers |
-| `<leader>fc` | Commands |
-| `<leader>fh` | Help tags |
-| `<leader>fk` | Keymaps |
+| Key           | Action                          |
+| ------------- | ------------------------------- |
+| `<C-h/j/k/l>` | Move between windows            |
+| `<leader>e`   | Toggle file explorer (neo-tree) |
+| `<leader>E`   | Focus file explorer             |
+| `<leader>ff`  | Find files (Telescope)          |
+| `<leader>fr`  | Recent files                    |
+| `<leader>fg`  | Live grep                       |
+| `<leader>fb`  | Find buffers                    |
+| `<leader>fc`  | Commands                        |
+| `<leader>fh`  | Help tags                       |
+| `<leader>fk`  | Keymaps                         |
 
 ### Editing
 
-| Key | Action |
-|-----|--------|
-| `<leader>h` | Clear search highlight |
-| `<leader>w` | Save file |
-| `<leader>q` | Close window |
-| `<leader>x` | Save and close |
+| Key          | Action                  |
+| ------------ | ----------------------- |
+| `<leader>h`  | Clear search highlight  |
+| `<leader>w`  | Save file               |
+| `<leader>q`  | Close window            |
+| `<leader>x`  | Save and close          |
 | `<leader>cf` | Format buffer (conform) |
 | `<leader>cl` | Lint buffer (nvim-lint) |
 
 ### LSP
 
-| Key | Action |
-|-----|--------|
-| `gd` | Go to definition |
-| `gD` | Go to declaration |
-| `K` | Hover documentation (Neovim default) |
-| `gra` | Code action (Neovim default) |
-| `gri` | Implementation (Neovim default) |
-| `grn` | Rename symbol (Neovim default) |
-| `grr` | References (Neovim default) |
-| `grt` | Type definition (Neovim default) |
-| `<leader>lr` | Rename symbol (alias) |
-| `<leader>la` | Code action (alias) |
+| Key          | Action                               |
+| ------------ | ------------------------------------ |
+| `gd`         | Go to definition                     |
+| `gD`         | Go to declaration                    |
+| `K`          | Hover documentation (Neovim default) |
+| `gra`        | Code action (Neovim default)         |
+| `gri`        | Implementation (Neovim default)      |
+| `grn`        | Rename symbol (Neovim default)       |
+| `grr`        | References (Neovim default)          |
+| `grt`        | Type definition (Neovim default)     |
+| `<leader>lr` | Rename symbol (alias)                |
+| `<leader>la` | Code action (alias)                  |
 
 ### Diagnostics
 
-| Key | Action |
-|-----|--------|
-| `[d` / `]d` | Previous / next diagnostic |
-| `<leader>df` | Show line diagnostics |
-| `<leader>dl` | Diagnostics list |
+| Key          | Action                     |
+| ------------ | -------------------------- |
+| `[d` / `]d`  | Previous / next diagnostic |
+| `<leader>df` | Show line diagnostics      |
+| `<leader>dl` | Diagnostics list           |
 
 ### Git
 
-| Key | Action |
-|-----|--------|
+| Key          | Action                |
+| ------------ | --------------------- |
 | `<leader>gS` | Git status (fugitive) |
-| `]h` / `[h` | Next / previous hunk |
-| `<leader>gp` | Preview hunk |
-| `<leader>gs` | Stage hunk |
-| `<leader>gu` | Undo stage hunk |
-| `<leader>gr` | Reset hunk |
-| `<leader>gR` | Reset buffer |
-| `<leader>gb` | Toggle blame |
-| `<leader>gd` | Diff this |
+| `]h` / `[h`  | Next / previous hunk  |
+| `<leader>gp` | Preview hunk          |
+| `<leader>gs` | Stage hunk            |
+| `<leader>gu` | Undo stage hunk       |
+| `<leader>gr` | Reset hunk            |
+| `<leader>gR` | Reset buffer          |
+| `<leader>gb` | Toggle blame          |
+| `<leader>gd` | Diff this             |
 
 ### UI
 
-| Key | Action |
-|-----|--------|
-| `<leader>?` | Show buffer-local keymaps (which-key) |
-| `<leader>uc` | Cycle colorscheme |
-| `<leader>us` | Show current colorscheme |
-| `<leader>nd` | Dismiss notification |
-| `<leader>nh` | Notification history |
+| Key          | Action                                |
+| ------------ | ------------------------------------- |
+| `<leader>?`  | Show buffer-local keymaps (which-key) |
+| `<leader>uc` | Cycle colorscheme                     |
+| `<leader>us` | Show current colorscheme              |
+| `<leader>nd` | Dismiss notification                  |
+| `<leader>nh` | Notification history                  |
 
 ---
 
@@ -433,22 +433,22 @@ templates.
 
 Start with the [Handbook](docs/handbook/README.md) — it tells the full story.
 
-| Chapter | What It Explains |
-|---------|------------------|
-| [Philosophy](docs/handbook/philosophy.md) | Why Perpend exists |
-| [Vision](docs/handbook/vision.md) | Where the project is headed |
-| [Principles](docs/handbook/principles.md) | The values that guide every decision |
-| [Architecture](docs/handbook/architecture.md) | How the project is organized |
-| [Roadmap](docs/handbook/roadmap.md) | Current milestones and future direction |
-| [Style Guide](docs/handbook/style-guide.md) | Coding and writing conventions |
-| [Folder Structure](docs/handbook/folder-structure.md) | Repository layout and responsibilities |
-| [Plugin Guidelines](docs/handbook/plugin-guidelines.md) | Standards for evaluating and integrating plugins |
-| [Milestones](docs/handbook/milestones.md) | Lessons learned throughout the project |
-| [Release Process](docs/handbook/release-process.md) | How versions are chosen, tagged, and verified |
-| [Architecture Decision Records](docs/adr/) | Significant engineering decisions |
-| [Research Notes](docs/handbook/research-notes.md) | Investigations behind adopted technologies |
-| [Integration Patterns](docs/handbook/integration-patterns.md) | Guidance for optional workflow features |
-| [Agent Guide](docs/handbook/agent-guide.md) | How to work within the repository |
+| Chapter                                                       | What It Explains                                 |
+| ------------------------------------------------------------- | ------------------------------------------------ |
+| [Philosophy](docs/handbook/philosophy.md)                     | Why Perpend exists                               |
+| [Vision](docs/handbook/vision.md)                             | Where the project is headed                      |
+| [Principles](docs/handbook/principles.md)                     | The values that guide every decision             |
+| [Architecture](docs/handbook/architecture.md)                 | How the project is organized                     |
+| [Roadmap](docs/handbook/roadmap.md)                           | Current milestones and future direction          |
+| [Style Guide](docs/handbook/style-guide.md)                   | Coding and writing conventions                   |
+| [Folder Structure](docs/handbook/folder-structure.md)         | Repository layout and responsibilities           |
+| [Plugin Guidelines](docs/handbook/plugin-guidelines.md)       | Standards for evaluating and integrating plugins |
+| [Milestones](docs/handbook/milestones.md)                     | Lessons learned throughout the project           |
+| [Release Process](docs/handbook/release-process.md)           | How versions are chosen, tagged, and verified    |
+| [Architecture Decision Records](docs/adr/)                    | Significant engineering decisions                |
+| [Research Notes](docs/handbook/research-notes.md)             | Investigations behind adopted technologies       |
+| [Integration Patterns](docs/handbook/integration-patterns.md) | Guidance for optional workflow features          |
+| [Agent Guide](docs/handbook/agent-guide.md)                   | How to work within the repository                |
 
 ---
 
